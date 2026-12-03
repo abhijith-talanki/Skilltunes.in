@@ -829,3 +829,37 @@ footer {
 .tcode { font-size: 10.5px; }
 .module-pill { font-weight: 600; }
 .soon-badge, .acc-badge.live { letter-spacing: 0.06em; }
+
+/* ── Module tiles: white, readable on the dark background ────── */
+.module-pill.pill-fico { --c: #A78BFA; }
+.module-pill.pill-mm   { --c: #F472B6; }
+.module-pill.pill-sd   { --c: #60A5FA; }
+.module-pill.pill-pm   { --c: #FBBF24; }
+.module-pill.pill-abap { --c: #34D399; }
+.module-pill.pill-more { --c: #94A3B8; }
+.module-pill, .module-pill.soon {
+  background: #FFFFFF; color: #0A0E1A; opacity: 1;
+  border: 1.5px solid var(--c); border-style: solid;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+  padding: 8px 14px; gap: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  animation: none;
+}
+.module-pill::before {
+  content: ''; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--c); flex-shrink: 0;
+}
+.pill-soon-dot { display: none; }
+.module-pill .pill-tag {
+  color: #B45309; background: rgba(245,158,11,0.16);
+  border: 0; opacity: 1; font-size: 9px; font-weight: 700; padding: 2px 7px;
+}
+.stats-soon .module-pill { font-size: 12px; padding: 6px 12px; box-shadow: none; }
+.module-node:focus-visible .module-pill { box-shadow: 0 0 0 2px var(--purple-l); }
+@media (max-width: 640px) {
+  .module-pill, .module-pill.soon { font-size: 12px; padding: 6px 10px; gap: 6px; }
+  .module-pill::before { width: 7px; height: 7px; }
+  .module-pill .pill-tag { font-size: 8px; padding: 1px 5px; }
+  .constellation-wrap .erp-hub { width: 84px; height: 84px; }
+  .constellation-wrap .erp-hub-text { font-size: 12px; }
+}
