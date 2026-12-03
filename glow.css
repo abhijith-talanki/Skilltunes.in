@@ -1,0 +1,42 @@
+/* Shared soft glow for the dark theme: purple and teal-green light that drifts slowly.
+   Loaded on Home, About, Contact, 404, ModuleMind and FICO. Not on Privacy or Terms. */
+:root {
+  --glow-purple:  rgba(124, 58, 237, 0.30);
+  --glow-teal:    rgba(16, 185, 129, 0.20);
+  --glow-purple2: rgba(167, 139, 250, 0.16);
+  --glow-size: max(340px, min(52vw, 680px));
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: -12% -8%;
+  z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle var(--glow-size) at 82% 10%, var(--glow-purple), transparent 70%),
+    radial-gradient(circle var(--glow-size) at 8% 52%,  var(--glow-teal),   transparent 70%),
+    radial-gradient(circle var(--glow-size) at 76% 94%, var(--glow-purple2), transparent 70%);
+  animation: glowDrift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes glowDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-3%, 2.5%, 0) scale(1.07); }
+  100% { transform: translate3d(2.5%, -3%, 0) scale(1.02); }
+}
+
+/* Let the glow show through the solid dark bands between sections */
+#features, #pricing,
+section[style*="var(--surface)"] { background: rgba(20, 25, 41, 0.55) !important; }
+#cta { background: none; }
+
+/* The old single-colour hero glows would fight the shared one */
+.hero { background: none; }
+.hero-bg { background: none; }
+
+@media (max-width: 640px) {
+  body::before { animation-duration: 46s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; will-change: auto; }
+}
