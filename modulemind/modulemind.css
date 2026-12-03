@@ -970,3 +970,22 @@ section[id], #hero { scroll-margin-top: 64px; }
   .stat-card .stat-num { font-size: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .stat-card, .stats-tab { transition: none; } .stat-card:hover { transform: none; } }
+
+
+/* ── Stats: white chips and the question breakdown ───────────── */
+.stats-tab { background: #FFFFFF; color: #0A0E1A; border-color: #FFFFFF; }
+.stats-tab:hover { background: #F5F3FF; color: #0A0E1A; border-color: var(--purple-l); }
+.stats-tab[aria-selected="true"] { background: var(--purple); border-color: var(--purple); color: #FFFFFF; }
+.stats-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #FFFFFF; color: #0A0E1A; padding: 5px 12px 5px 10px;
+}
+.stats-chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.stats-chip.live, .stats-chip.soon { background: #FFFFFF; color: #0A0E1A; }
+.stats-chip.live::before { background: #10B981; }
+.stats-chip.soon::before { background: #F59E0B; }
+.stat-split { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.stat-split span {
+  font-family: var(--font-label); font-size: 11px; font-weight: 500; color: #475569;
+  background: #F5F3FF; border: 1px solid rgba(124,58,237,0.15); border-radius: 4px; padding: 2px 9px;
+}
