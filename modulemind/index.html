@@ -39,23 +39,18 @@
 
   <div class="hero-left">
     <div class="hero-eyebrow">
-      <span class="tag-pill">🎓 Built for SAP Consultants</span>
+      <span class="tag-pill">Built for SAP Consultants</span>
     </div>
     <h1 class="hero-headline">
       Every module.<br>
       Learn it. Speak it.<br>
       <em>Land it.</em>
     </h1>
-    <p class="hero-sub">
+    <p class="hero-sub" style="margin-bottom:32px;">
       AI-powered mock interviews, adaptive quizzes, and guided learning roadmaps for SAP
       modules — built to get you genuinely interview-ready, not just quiz-good. FICO is live today;
       MM, SD, PM, ABAP and more are on the way.
     </p>
-    <div class="hero-facts">
-      <span class="mono">FICO live today</span>
-      <span class="mono">MM · SD · PM · ABAP coming</span>
-      <span class="mono">AI mock interviews</span>
-    </div>
     <div class="hero-actions">
       <a href="#cta" class="btn-primary">Get Early Access →</a>
       <a href="#interview-spotlight" class="btn-ghost">See the Interview AI</a>
@@ -584,6 +579,30 @@
       document.querySelectorAll('details.mod-acc[open]').forEach(o => { if (o !== d) o.open = false; });
     });
   });
+
+
+  // ── Menu: highlight the section currently in view ────────────────────────
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    function setActive(id) {
+      links.forEach(function (a) {
+        var on = map[id] === a;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    var ids = Object.keys(map).concat(['hero']);
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        setActive(e.target.id === 'hero' ? '' : e.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+  })();
 
   // ── Mobile menu ──────────────────────────────────────────────────────────
   function toggleMenu() {
