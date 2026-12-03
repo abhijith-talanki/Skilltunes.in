@@ -903,8 +903,12 @@
     wModule.style.background = ms.color + '14';
 
     // ── Phase 1: Speaking ───────────────────────────────────────────
-    wTranscript.style.display = 'none';
-    wTimerWrap.style.display = 'none';
+    wTranscript.style.display = 'block';
+    wTransTxt.textContent = '';
+    wTimerWrap.style.display = 'block';
+    wTimerWrap.style.opacity = '0.45';
+    wTimerFill.style.width = '0%';
+    wTimerSec.textContent = '0s / 10s min';
     wWaves.style.display = 'none';
     wOrb.style.display = 'flex';
     wOrb.textContent = '🔊';
@@ -924,6 +928,7 @@
     wTranscript.style.display = 'block';
     wTransTxt.textContent = '';
     wTimerWrap.style.display = 'block';
+    wTimerWrap.style.opacity = '1';
     setStatus('Listening — answer now', 'var(--green)');
 
     timerVal = 0;
@@ -953,6 +958,55 @@
   }
 
   function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  // ── Keep the demo a fixed height so the page below never jumps ──────────
+  // The demo grows and shrinks as it types. We measure the tallest state of every
+  // sample question once, then reserve that height for the whole animation.
+  function lockWidgetHeight() {
+    var wrap = document.querySelector('#hero .widget-wrap');
+    if (!wrap) return;
+    wrap.style.minHeight = '';
+    var width = wrap.getBoundingClientRect().width;
+    var host = document.createElement('div');
+    host.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;width:' + width + 'px;';
+    var clone = wrap.cloneNode(true);
+    clone.style.minHeight = '';
+    [].slice.call(clone.querySelectorAll('[id]')).forEach(function (n) { n.removeAttribute('id'); });
+    host.appendChild(clone);
+    document.body.appendChild(host);
+    var q = clone.querySelector('.w-question-text');
+    var tr = clone.querySelector('.w-transcript');
+    var trText = clone.querySelector('.w-transcript-text');
+    var timer = clone.querySelector('.w-timer-wrap');
+    var chip = clone.querySelector('.widget-module');
+    tr.style.display = 'block';
+    timer.style.display = 'block';
+    var max = 0;
+    DEMO.forEach(function (d) {
+      q.textContent = d.q;
+      trText.textContent = d.a;
+      chip.textContent = MODULE_STYLE[d.module].live ? d.module : d.module + ' · COMING SOON';
+      max = Math.max(max, clone.getBoundingClientRect().height);
+    });
+    document.body.removeChild(host);
+    wrap.style.minHeight = Math.ceil(max) + 'px';
+  }
+  var lockTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(lockWidgetHeight, 150);
+  });
+  lockWidgetHeight();
+  window.addEventListener('load', lockWidgetHeight);
+  if (document.fonts) {
+    // measure again whenever web fonts finish loading, because they change how text wraps
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', lockWidgetHeight);
+    if (document.fonts.load) {
+      ['400 13px "Space Grotesk"', '500 13px "Space Grotesk"', '600 13px "Space Grotesk"', '600 12px Poppins']
+        .forEach(function (f) { document.fonts.load(f).then(lockWidgetHeight, function () {}); });
+    }
+    if (document.fonts.ready) document.fonts.ready.then(lockWidgetHeight);
+  }
 
   // Start widget on load
   runWidget();
