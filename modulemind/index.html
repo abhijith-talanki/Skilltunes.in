@@ -55,9 +55,7 @@
       <a href="#cta" class="btn-primary">Get Early Access →</a>
       <a href="#interview-spotlight" class="btn-ghost">See the Interview AI</a>
     </div>
-    <div class="hero-trust">
-      Built for aspiring &amp; practicing SAP consultants
-    </div>
+    <div class="hero-trust" id="heroTrust">Built for aspiring &amp; practicing SAP consultants</div>
   </div>
 
   <div class="hero-right">
@@ -599,6 +597,32 @@
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     ids.forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+  })();
+
+
+  // ── Hero line: types itself out once, like a typewriter ──────────────────
+  (function () {
+    var el = document.getElementById('heroTrust');
+    if (!el) return;
+    var text = el.textContent.trim();
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.setAttribute('aria-label', text);
+    // an invisible copy keeps the line's height fixed so nothing jumps while typing
+    el.innerHTML = '<span class="trust-ghost" aria-hidden="true"></span><span class="trust-typed" aria-hidden="true"></span>';
+    el.firstChild.textContent = text;
+    var typed = el.lastChild;
+    el.classList.add('is-typing');
+    var i = 0;
+    function step() {
+      i++;
+      typed.textContent = text.slice(0, i);
+      if (i < text.length) {
+        setTimeout(step, 34 + Math.random() * 36);
+      } else {
+        setTimeout(function () { el.classList.remove('is-typing'); }, 2400);
+      }
+    }
+    setTimeout(step, 900);
   })();
 
   // ── Mobile menu ──────────────────────────────────────────────────────────
