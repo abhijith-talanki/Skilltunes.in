@@ -130,10 +130,35 @@
     <div class="stats-panel" role="tabpanel" id="panel-fico" aria-labelledby="tab-fico">
       <div class="stats-panel-head"><span class="stats-chip live">Live today</span><span class="stats-panel-title">FICO — Financial Accounting &amp; Controlling</span></div>
       <div class="stat-cards">
-        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="1400">1,400</span><span class="suf">+</span></div><div class="stat-label">FICO questions</div><div class="stat-split"><span>Interview questions</span><span>Scenario-based</span></div></div>
-        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="17">17</span><span class="suf"></span></div><div class="stat-label">Core FICO topics</div></div>
-        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="2">2</span><span class="suf"></span></div><div class="stat-label">Quiz modes</div><div class="stat-split"><span>Practice</span><span>Consultant</span></div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="2882">2,882</span><span class="suf"></span></div><div class="stat-label">FICO questions</div><div class="stat-split"><span>1,700+ interview</span><span>1,100+ quiz</span></div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="22">22</span><span class="suf"></span></div><div class="stat-label">Core FICO topics</div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="1100">1,100</span><span class="suf">+</span></div><div class="stat-label">FICO quiz questions</div></div>
         <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="100">100</span><span class="suf">%</span></div><div class="stat-label">Free to start</div></div>
+      </div>
+      <div class="stats-levels" role="group" aria-label="Choose a difficulty level">
+        <span class="stats-levels-label">Level</span>
+        <button type="button" class="level-btn" data-level="all" aria-pressed="true">All</button>
+        <button type="button" class="level-btn" data-level="basic" aria-pressed="false">Basic</button>
+        <button type="button" class="level-btn" data-level="inter" aria-pressed="false">Intermediate</button>
+        <button type="button" class="level-btn" data-level="expert" aria-pressed="false">Expert</button>
+      </div>
+      <p class="sr-only" id="levelSummary" aria-live="polite">All levels: 1,724 interview and scenario questions, 1,158 quiz questions</p>
+      <div class="level-panels">
+        <div class="quiz-strip reveal">
+          <div class="quiz-strip-head">
+            <span class="quiz-strip-title">Interview &amp; scenario</span>
+            <span class="strip-total"><span id="intTotal">1,724</span> questions</span>
+          </div>
+          <div class="quiz-types qt-two"><div class="qt-item"><div class="qt-num"><span class="count" data-key="tech" data-to="1466">1,466</span></div><div class="qt-name">Technical <span class="qt-hint">scenario / config</span></div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="sup" data-to="258">258</span></div><div class="qt-name">Support <span class="qt-hint">troubleshooting</span></div></div></div>
+        </div>
+        <div class="quiz-strip reveal">
+          <div class="quiz-strip-head">
+            <span class="quiz-strip-title">Quiz</span>
+            <span class="strip-total"><span id="quizTotal">1,158</span> questions</span>
+            <span class="quiz-modes"><span class="qm-label">Modes</span><span>Practice</span><span>Consultant</span></span>
+          </div>
+          <div class="quiz-types"><div class="qt-item"><div class="qt-num"><span class="count" data-key="mcq" data-to="461">461</span></div><div class="qt-name">Multiple choice</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="fill" data-to="301">301</span></div><div class="qt-name">Fill in the blank</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="tf" data-to="266">266</span></div><div class="qt-name">True/False</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="seq" data-to="130">130</span></div><div class="qt-name">Sequence</div></div></div>
+        </div>
       </div>
     </div>
     <div class="stats-panel" role="tabpanel" id="panel-mm" aria-labelledby="tab-mm" hidden>
@@ -199,7 +224,7 @@
     <div class="feature-card reveal">
       <div class="feature-icon">🗺️</div>
       <h3>Learning Roadmap</h3>
-      <p>A guided path through every module, with live mastery scoring so you always know what to study next. FICO runs from S/4HANA fundamentals through Core FI, Controlling and Period-End reporting — 17 topics across 4 phases.</p>
+      <p>A guided path through every module, with live mastery scoring so you always know what to study next. FICO runs from S/4HANA fundamentals through Core FI, Controlling and Period-End reporting — 22 topics across 4 phases.</p>
       <div class="feature-tcodes">
         <span class="tcode">Foundations</span>
         <span class="tcode">Core FI</span>
@@ -234,7 +259,7 @@
     </svg>
     <div class="module-node node-1" tabindex="0" aria-label="FICO: live today">
       <span class="module-pill pill-fico">FICO</span>
-      <div class="module-tip"><div class="module-tip-inner"><div class="module-tip-status live">Live today</div><div class="module-tip-name">FICO</div><div class="module-tip-text">Financial Accounting &amp; Controlling. 17 topics and 1,400+ questions.</div><a href="/modulemind/fico/">Explore FICO →</a></div></div>
+      <div class="module-tip"><div class="module-tip-inner"><div class="module-tip-status live">Live today</div><div class="module-tip-name">FICO</div><div class="module-tip-text">Financial Accounting &amp; Controlling. 22 topics and 2,882 questions.</div><a href="/modulemind/fico/">Explore FICO →</a></div></div>
     </div>
     <div class="module-node node-2" tabindex="0" aria-label="MM — Materials Management: coming soon">
       <span class="module-pill pill-mm">MM</span>
@@ -269,8 +294,8 @@
       <div class="acc-body">
         <p class="acc-desc">From S/4HANA fundamentals to period-end reporting, with a guided learning path, quizzes and interview questions for each topic.</p>
         <div class="acc-stats">
-          <div class="acc-stat"><strong>1,400+</strong><span>Questions</span></div>
-          <div class="acc-stat"><strong>17</strong><span>Topics</span></div>
+          <div class="acc-stat"><strong>2,882</strong><span>Questions</span></div>
+          <div class="acc-stat"><strong>22</strong><span>Topics</span></div>
           <div class="acc-stat"><strong>4</strong><span>Phases</span></div>
           <div class="acc-stat"><strong>49</strong><span>T-codes</span></div>
         </div>
@@ -448,7 +473,7 @@
     <div class="how-card reveal" style="position:relative;">
       <div class="how-step">STEP 01</div>
       <h3>Pick your topic</h3>
-      <p>17 topics across Foundations, Core FI, Controlling, and Reporting — each with its own quiz bank, T-code library, and interview questions.</p>
+      <p>22 topics across Foundations, Core FI, Controlling, and Reporting — each with its own quiz bank, T-code library, and interview questions.</p>
       <div class="how-connector">→</div>
     </div>
     <div class="how-card reveal" style="position:relative;">
@@ -508,7 +533,7 @@
   </div>
   <p class="cta-note">No spam. One email when we launch.</p>
   <div style="margin-top:32px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-    <span class="mono" style="font-size:11px;font-weight:600;color:var(--purple-l);background:var(--purple-dim);border:1px solid rgba(124,58,237,0.3);padding:3px 10px;border-radius:5px;">1,400+ FICO Questions</span>
+    <span class="mono" style="font-size:11px;font-weight:600;color:var(--purple-l);background:var(--purple-dim);border:1px solid rgba(124,58,237,0.3);padding:3px 10px;border-radius:5px;">2,882 FICO Questions</span>
     <span class="mono" style="font-size:11px;font-weight:600;color:var(--purple-l);background:var(--purple-dim);border:1px solid rgba(124,58,237,0.3);padding:3px 10px;border-radius:5px;">AI Mock Interviews</span>
     <span class="mono" style="font-size:11px;font-weight:600;color:var(--purple-l);background:var(--purple-dim);border:1px solid rgba(124,58,237,0.3);padding:3px 10px;border-radius:5px;">Multi-Module</span>
   </div>
@@ -650,6 +675,7 @@
 
   // ── Stats: module tabs and a one-time count-up ───────────────────────────
   (function () {
+    var replayStats = null;
     var tabs = [].slice.call(document.querySelectorAll('#stats [role="tab"]'));
     var panels = [].slice.call(document.querySelectorAll('#stats [role="tabpanel"]'));
     function select(tab) {
@@ -659,6 +685,7 @@
         t.tabIndex = on ? 0 : -1;
       });
       panels.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      if (tab.id === 'tab-fico' && replayStats) replayStats();
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(t); });
@@ -671,27 +698,102 @@
       });
     });
 
+    // ── Rolling digits: each digit scrolls like an odometer ──────────────
     var counts = [].slice.call(document.querySelectorAll('#stats .count'));
+    if (!counts.length) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!counts.length || reduce || !('IntersectionObserver' in window)) return;
-    counts.forEach(function (el) { el.textContent = '0'; });
-    var done = false;
-    function run() {
-      if (done) return; done = true;
-      var start = null, dur = 1300;
-      function frame(ts) {
-        if (start === null) start = ts;
-        var t = Math.min((ts - start) / dur, 1), e = 1 - Math.pow(1 - t, 3);
-        counts.forEach(function (el) {
-          el.textContent = Math.round(parseInt(el.getAttribute('data-to'), 10) * e).toLocaleString('en-US');
-        });
-        if (t < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
+    var ROW = 1.05;            // em, equals the number's line height
+    var reels = [];
+    function build(el) {
+      reels = reels.filter(function (r) { return r.el !== el; });
+      var idx = 0;
+      var text = parseInt(el.getAttribute('data-to'), 10).toLocaleString('en-US');
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', text);
+      el.textContent = '';
+      text.split('').forEach(function (ch) {
+        var cell = document.createElement('span');
+        cell.setAttribute('aria-hidden', 'true');
+        if (/\d/.test(ch)) {
+          cell.className = 'odo-digit';
+          var reel = document.createElement('span');
+          reel.className = 'odo-reel';
+          for (var i = 0; i < 20; i++) {          // two full turns, so it visibly rolls
+            var n = document.createElement('span');
+            n.textContent = i % 10;
+            reel.appendChild(n);
+          }
+          cell.appendChild(reel);
+          reels.push({ el: el, reel: reel, digit: parseInt(ch, 10), idx: idx++ });
+        } else {
+          cell.className = 'odo-sep';
+          cell.textContent = ch;
+        }
+        el.appendChild(cell);
+      });
     }
-    new IntersectionObserver(function (entries, o) {
-      if (entries[0].isIntersecting) { run(); o.disconnect(); }
-    }, { threshold: 0.4 }).observe(document.getElementById('stats'));
+    counts.forEach(build);
+    function land(r) { r.reel.style.transform = 'translateY(-' + ((r.digit + 10) * ROW) + 'em)'; }
+    function zero(list) {
+      list.forEach(function (r) { r.reel.style.transition = 'none'; r.reel.style.transitionDelay = '0ms'; r.reel.style.transform = 'translateY(0)'; });
+    }
+    function play(list) {
+      void document.body.offsetHeight;
+      list.forEach(function (r) { r.reel.style.transition = ''; r.reel.style.transitionDelay = (r.idx * 110) + 'ms'; land(r); });
+    }
+    function roll(list) {
+      if (reduce) { list.forEach(function (r) { r.reel.style.transition = 'none'; land(r); }); return; }
+      zero(list);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { play(list); }); });
+    }
+    function replay() { roll(reels.slice()); }
+    replayStats = replay;
+
+    // ── Level chips: show the counts for the chosen level ────────────────
+    var QUIZ = {
+      all:    { label: 'All levels',            qTotal: 1158, mcq: 461, fill: 301, tf: 266, seq: 130 },
+      basic:  { label: 'Basic (easy)',          qTotal: 320,  mcq: 121, fill: 120, tf: 78,  seq: 1 },
+      inter:  { label: 'Intermediate (medium)', qTotal: 511,  mcq: 212, fill: 127, tf: 118, seq: 54 },
+      expert: { label: 'Expert (hard)',         qTotal: 327,  mcq: 128, fill: 54,  tf: 70,  seq: 75 }
+    };
+    var INTERVIEW = {
+      all:    { iTotal: 1724, tech: 1466, sup: 258 },
+      basic:  { iTotal: 325,  tech: 215,  sup: 110 },
+      inter:  { iTotal: 768,  tech: 651,  sup: 117 },
+      expert: { iTotal: 631,  tech: 600,  sup: 31 }
+    };
+    var levelBtns = [].slice.call(document.querySelectorAll('#stats .level-btn'));
+    var summary = document.getElementById('levelSummary');
+    var intTotal = document.getElementById('intTotal');
+    var quizTotal = document.getElementById('quizTotal');
+    var typeEls = [].slice.call(document.querySelectorAll('#stats .qt-num .count'));
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+    levelBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-level');
+        var q = QUIZ[key], i = INTERVIEW[key];
+        if (!q || !i) return;
+        levelBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        intTotal.textContent = fmt(i.iTotal);
+        quizTotal.textContent = fmt(q.qTotal);
+        summary.textContent = q.label + ': ' + fmt(i.iTotal) + ' interview and scenario questions, ' + fmt(q.qTotal) + ' quiz questions';
+        typeEls.forEach(function (el) {
+          var k = el.getAttribute('data-key');
+          el.setAttribute('data-to', k in q ? q[k] : i[k]);
+          build(el);
+        });
+        roll(reels.filter(function (r) { return typeEls.indexOf(r.el) > -1; }));
+      });
+    });
+
+    if (reduce || !('IntersectionObserver' in window)) { replay(); return; }
+    zero(reels);
+    var played = false;
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      if (e.intersectionRatio >= 0.4 && !played) { played = true; replay(); }
+      else if (e.intersectionRatio === 0 && played) { played = false; zero(reels); }
+    }, { threshold: [0, 0.4] }).observe(document.getElementById('stats'));
   })();
 
   // ── Mobile menu ──────────────────────────────────────────────────────────
