@@ -39,33 +39,23 @@
 
   <div class="hero-left">
     <div class="hero-eyebrow">
-      <span class="tag-pill">🎓 Built for SAP Consultants</span>
+      <span class="tag-pill">Built for SAP Consultants</span>
     </div>
     <h1 class="hero-headline">
       Every module.<br>
       Learn it. Speak it.<br>
       <em>Land it.</em>
     </h1>
-    <p class="hero-sub">
+    <p class="hero-sub" style="margin-bottom:32px;">
       AI-powered mock interviews, adaptive quizzes, and guided learning roadmaps for SAP
       modules — built to get you genuinely interview-ready, not just quiz-good. FICO is live today;
       MM, SD, PM, ABAP and more are on the way.
     </p>
-    <div class="hero-facts">
-      <span class="mono">FICO live today</span>
-      <span class="mono">MM · SD · PM · ABAP coming</span>
-      <span class="mono">AI mock interviews</span>
-    </div>
     <div class="hero-actions">
       <a href="#cta" class="btn-primary">Get Early Access →</a>
       <a href="#interview-spotlight" class="btn-ghost">See the Interview AI</a>
     </div>
-    <div class="hero-trust">
-      <div class="hero-trust-dots">
-        <span>🧑</span><span>👩</span><span>👨</span><span>🧑</span>
-      </div>
-      Built for aspiring &amp; practicing SAP consultants
-    </div>
+    <div class="hero-trust" id="heroTrust">Built for aspiring &amp; practicing SAP consultants</div>
   </div>
 
   <div class="hero-right">
@@ -129,30 +119,51 @@
 
 <!-- ─── STATS ─────────────────────────────────────────────────────────────── -->
 <section id="stats">
-  <div class="stats-label reveal">FICO · live today</div>
-  <div class="stat-item reveal">
-    <div class="stat-num">1,400<span>+</span></div>
-    <div class="stat-label">FICO Quiz &amp; Interview Questions</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-num">17</div>
-    <div class="stat-label">Core FICO Topics</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-num">49</div>
-    <div class="stat-label">Real SAP T-Codes</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-num">100<span>%</span></div>
-    <div class="stat-label">Free to Start</div>
-  </div>
-  <div class="stats-soon reveal">
-    <span>Next up, with their own stats at launch:</span>
-    <span class="module-pill pill-mm soon"><span class="pill-soon-dot"></span>MM</span>
-    <span class="module-pill pill-sd soon"><span class="pill-soon-dot"></span>SD</span>
-    <span class="module-pill pill-pm soon"><span class="pill-soon-dot"></span>PM</span>
-    <span class="module-pill pill-abap soon"><span class="pill-soon-dot"></span>ABAP</span>
-    <span class="module-pill pill-more soon"><span class="pill-soon-dot"></span>and more</span>
+  <div class="stats-inner">
+    <div class="stats-tabs" role="tablist" aria-label="Stats by module">
+      <button class="stats-tab" type="button" role="tab" id="tab-fico" aria-controls="panel-fico" aria-selected="true" tabindex="0">FICO</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-mm" aria-controls="panel-mm" aria-selected="false" tabindex="-1">MM</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-sd" aria-controls="panel-sd" aria-selected="false" tabindex="-1">SD</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1">PM</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-abap" aria-controls="panel-abap" aria-selected="false" tabindex="-1">ABAP</button>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-fico" aria-labelledby="tab-fico">
+      <div class="stats-panel-head"><span class="stats-chip live">Live today</span><span class="stats-panel-title">FICO — Financial Accounting &amp; Controlling</span></div>
+      <div class="stat-cards">
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="1400">1,400</span><span class="suf">+</span></div><div class="stat-label">FICO questions</div><div class="stat-split"><span>Interview questions</span><span>Scenario-based</span></div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="17">17</span><span class="suf"></span></div><div class="stat-label">Core FICO topics</div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="2">2</span><span class="suf"></span></div><div class="stat-label">Quiz modes</div><div class="stat-split"><span>Practice</span><span>Consultant</span></div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="100">100</span><span class="suf">%</span></div><div class="stat-label">Free to start</div></div>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-mm" aria-labelledby="tab-mm" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">MM — Materials Management</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Procure-to-pay</div>
+        <p>Materials Management is being built. Question counts, topics and quiz modes will appear here when MM goes live.</p>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-sd" aria-labelledby="tab-sd" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">SD — Sales &amp; Distribution</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Order-to-cash</div>
+        <p>Sales &amp; Distribution is being built. Question counts, topics and quiz modes will appear here when SD goes live.</p>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-pm" aria-labelledby="tab-pm" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">PM — Plant Maintenance</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Maintain-and-repair</div>
+        <p>Plant Maintenance is being built. Question counts, topics and quiz modes will appear here when PM goes live.</p>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-abap" aria-labelledby="tab-abap" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">ABAP — Development</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Code, extend, debug</div>
+        <p>Development is being built. Question counts, topics and quiz modes will appear here when ABAP goes live.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -204,24 +215,22 @@
   <div class="section-header reveal">
     <div class="section-label">Modules</div>
     <h2>One AI mind. Every SAP module.</h2>
-    <p>ModuleMind is built to cover the whole SAP landscape in one app and one account. FICO is live today; MM, SD, PM, ABAP and more are being added one by one.</p>
+    <p>ModuleMind covers SAP modules in one app and one account. FICO is live today, and MM, SD, PM and ABAP are being added one by one.</p>
   </div>
 
   <div class="constellation-wrap reveal">
     <div class="orbit"></div>
     <svg class="module-net" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
       <path class="link" d="M180,180 L180,40"/>
-      <path class="link" d="M180,180 L301,110"/>
-      <path class="link" d="M180,180 L301,250"/>
-      <path class="link" d="M180,180 L180,320"/>
-      <path class="link" d="M180,180 L59,250"/>
-      <path class="link" d="M180,180 L59,110"/>
+      <path class="link" d="M180,180 L313,137"/>
+      <path class="link" d="M180,180 L262,293"/>
+      <path class="link" d="M180,180 L98,293"/>
+      <path class="link" d="M180,180 L47,137"/>
       <circle class="pulse" r="3" fill="#A78BFA" opacity="0"><animateMotion dur="5s" begin="0.0s" repeatCount="indefinite" path="M180,180 L180,40"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="0.0s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#F472B6" opacity="0"><animateMotion dur="5s" begin="0.8s" repeatCount="indefinite" path="M180,180 L301,110"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="0.8s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#60A5FA" opacity="0"><animateMotion dur="5s" begin="1.6s" repeatCount="indefinite" path="M180,180 L301,250"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="1.6s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#FBBF24" opacity="0"><animateMotion dur="5s" begin="2.4s" repeatCount="indefinite" path="M180,180 L180,320"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="2.4s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#34D399" opacity="0"><animateMotion dur="5s" begin="3.2s" repeatCount="indefinite" path="M180,180 L59,250"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="3.2s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#94A3B8" opacity="0"><animateMotion dur="5s" begin="4.0s" repeatCount="indefinite" path="M180,180 L59,110"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="4.0s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#F472B6" opacity="0"><animateMotion dur="5s" begin="1.0s" repeatCount="indefinite" path="M180,180 L313,137"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="1.0s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#60A5FA" opacity="0"><animateMotion dur="5s" begin="2.0s" repeatCount="indefinite" path="M180,180 L262,293"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="2.0s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#FBBF24" opacity="0"><animateMotion dur="5s" begin="3.0s" repeatCount="indefinite" path="M180,180 L98,293"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="3.0s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#34D399" opacity="0"><animateMotion dur="5s" begin="4.0s" repeatCount="indefinite" path="M180,180 L47,137"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="4.0s" repeatCount="indefinite"/></circle>
     </svg>
     <div class="module-node node-1" tabindex="0" aria-label="FICO: live today">
       <span class="module-pill pill-fico">FICO</span>
@@ -242,10 +251,6 @@
     <div class="module-node node-5" tabindex="0" aria-label="ABAP — Development: coming soon">
       <span class="module-pill pill-abap">ABAP</span>
       <div class="module-tip"><div class="module-tip-inner"><div class="module-tip-status soon">Coming soon</div><div class="module-tip-name">ABAP — Development</div><div class="module-tip-text">Data dictionary, internal tables, reports and enhancements.</div></div></div>
-    </div>
-    <div class="module-node node-6" tabindex="0" aria-label="And many more: coming soon">
-      <span class="module-pill pill-more">More</span>
-      <div class="module-tip"><div class="module-tip-inner"><div class="module-tip-status soon">Coming soon</div><div class="module-tip-name">And many more</div><div class="module-tip-text">Added to the same app and account as each one is ready.</div></div></div>
     </div>
     <div class="erp-hub">
       <span class="erp-hub-text">Module<span>Mind</span></span>
@@ -332,15 +337,6 @@
         <p class="acc-note">Planned coverage. Content for this module is being built.</p>
       </div>
     </details>
-    <div class="mod-acc mod-acc-more reveal">
-      <div class="acc-more-row">
-        <span class="acc-main">
-          <span class="module-card-code" style="color:#94A3B8;">And many more</span>
-          <span class="acc-tag">More modules will be added to the same app and the same account as each one is ready.</span>
-        </span>
-        <span class="acc-side"><span class="soon-badge">Coming soon</span></span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -600,6 +596,103 @@
       document.querySelectorAll('details.mod-acc[open]').forEach(o => { if (o !== d) o.open = false; });
     });
   });
+
+
+  // ── Menu: highlight the section currently in view ────────────────────────
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    function setActive(id) {
+      links.forEach(function (a) {
+        var on = map[id] === a;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    var ids = Object.keys(map).concat(['hero']);
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        setActive(e.target.id === 'hero' ? '' : e.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+  })();
+
+
+  // ── Hero line: types itself out once, like a typewriter ──────────────────
+  (function () {
+    var el = document.getElementById('heroTrust');
+    if (!el) return;
+    var text = el.textContent.trim();
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.setAttribute('aria-label', text);
+    // an invisible copy keeps the line's height fixed so nothing jumps while typing
+    el.innerHTML = '<span class="trust-ghost" aria-hidden="true"></span><span class="trust-typed" aria-hidden="true"></span>';
+    el.firstChild.textContent = text;
+    var typed = el.lastChild;
+    el.classList.add('is-typing');
+    var i = 0;
+    function step() {
+      i++;
+      typed.textContent = text.slice(0, i);
+      if (i < text.length) {
+        setTimeout(step, 34 + Math.random() * 36);
+      } else {
+        setTimeout(function () { el.classList.remove('is-typing'); }, 2400);
+      }
+    }
+    setTimeout(step, 900);
+  })();
+
+
+  // ── Stats: module tabs and a one-time count-up ───────────────────────────
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('#stats [role="tab"]'));
+    var panels = [].slice.call(document.querySelectorAll('#stats [role="tabpanel"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        var next = tabs[(n + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+
+    var counts = [].slice.call(document.querySelectorAll('#stats .count'));
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!counts.length || reduce || !('IntersectionObserver' in window)) return;
+    counts.forEach(function (el) { el.textContent = '0'; });
+    var done = false;
+    function run() {
+      if (done) return; done = true;
+      var start = null, dur = 1300;
+      function frame(ts) {
+        if (start === null) start = ts;
+        var t = Math.min((ts - start) / dur, 1), e = 1 - Math.pow(1 - t, 3);
+        counts.forEach(function (el) {
+          el.textContent = Math.round(parseInt(el.getAttribute('data-to'), 10) * e).toLocaleString('en-US');
+        });
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (entries, o) {
+      if (entries[0].isIntersecting) { run(); o.disconnect(); }
+    }, { threshold: 0.4 }).observe(document.getElementById('stats'));
+  })();
 
   // ── Mobile menu ──────────────────────────────────────────────────────────
   function toggleMenu() {

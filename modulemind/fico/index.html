@@ -36,7 +36,7 @@
   <div class="hero-left">
     <div class="breadcrumb"><a href="/modulemind/">ModuleMind</a> / <a href="/modulemind/#modules">Modules</a> / FICO</div>
     <div class="hero-eyebrow">
-      <span class="tag-pill">🎓 Live today · SAP FICO</span>
+      <span class="tag-pill">Live today · SAP FICO</span>
     </div>
     <h1 class="hero-headline">
       SAP FICO.<br>
@@ -204,6 +204,30 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  // ── Menu: highlight the section currently in view ────────────────────────
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    function setActive(id) {
+      links.forEach(function (a) {
+        var on = map[id] === a;
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    var ids = Object.keys(map).concat(['hero']);
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        setActive(e.target.id === 'hero' ? '' : e.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+  })();
+
   function toggleMenu() {
     const links = document.querySelector('.nav-links');
     if (!links) return;
