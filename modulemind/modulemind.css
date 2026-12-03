@@ -363,13 +363,14 @@ nav.scrolled {
   50%       { box-shadow: 0 0 12px currentColor; }
 }
 
-/* node positions: 6 nodes, 60deg apart, r=140px */
-.node-1 { transform: translate(-50%, calc(-50% - 140px)); }
-.node-2 { transform: translate(calc(-50% + 121px), calc(-50% - 70px)); }
-.node-3 { transform: translate(calc(-50% + 121px), calc(-50% + 70px)); }
-.node-4 { transform: translate(-50%, calc(-50% + 140px)); }
-.node-5 { transform: translate(calc(-50% - 121px), calc(-50% + 70px)); }
-.node-6 { transform: translate(calc(-50% - 121px), calc(-50% - 70px)); }
+/* node positions: 6 nodes, 60deg apart, r=140px. The node is a zero-offset anchor;
+   the pill centres itself on the anchor, so lines drawn from the hub meet it exactly. */
+.node-1 { transform: translate(0px, -140px); }
+.node-2 { transform: translate(121px, -70px); }
+.node-3 { transform: translate(121px, 70px); }
+.node-4 { transform: translate(0px, 140px); }
+.node-5 { transform: translate(-121px, 70px); }
+.node-6 { transform: translate(-121px, -70px); }
 .pill-fico { color: #A78BFA; border-color: rgba(167,139,250,0.5); background: rgba(167,139,250,0.1); animation-delay: 0s; }
 .pill-mm   { color: #F472B6; border-color: rgba(244,114,182,0.35); background: rgba(244,114,182,0.06); }
 .pill-sd   { color: #60A5FA; border-color: rgba(96,165,250,0.35);  background: rgba(96,165,250,0.06); }
@@ -618,13 +619,13 @@ footer {
   .footer-cols { gap: 36px; }
   .cta-input-wrap { flex-direction: column; }
   .constellation-wrap { width: 280px; height: 280px; }
-  .orbit { width: 210px; height: 210px; margin: -105px 0 0 -105px; }
-  .node-1 { transform: translate(-50%, calc(-50% - 105px)); }
-  .node-2 { transform: translate(calc(-50% + 91px), calc(-50% - 52px)); }
-  .node-3 { transform: translate(calc(-50% + 91px), calc(-50% + 52px)); }
-  .node-4 { transform: translate(-50%, calc(-50% + 105px)); }
-  .node-5 { transform: translate(calc(-50% - 91px), calc(-50% + 52px)); }
-  .node-6 { transform: translate(calc(-50% - 91px), calc(-50% - 52px)); }
+  .orbit { width: 218px; height: 218px; margin: -109px 0 0 -109px; }
+  .node-1 { transform: translate(0px, -109px); }
+  .node-2 { transform: translate(94px, -54px); }
+  .node-3 { transform: translate(94px, 54px); }
+  .node-4 { transform: translate(0px, 109px); }
+  .node-5 { transform: translate(-94px, 54px); }
+  .node-6 { transform: translate(-94px, -54px); }
 }
 
 /* ── Added: multi-module additions ───────────────────────────── */
@@ -663,3 +664,67 @@ footer {
 .breadcrumb a:hover { color: var(--text); }
 @media (max-width: 960px) { .qa-list { grid-template-columns: 1fr; } }
 
+
+
+/* ── Module network: pulses, equal pills, info cards ─────────── */
+.constellation-wrap .orbit { animation: none; border-color: rgba(124,58,237,0.16); }
+.constellation-wrap .module-pill,
+.constellation-wrap .module-pill.soon {
+  animation: none; opacity: 1; border-style: solid;
+}
+.module-net {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; overflow: visible;
+}
+.module-net .link { stroke: rgba(167,139,250,0.22); stroke-width: 1; fill: none; }
+.module-node { cursor: default; outline: none; }
+.module-node:hover, .module-node:focus { z-index: 6; }
+.module-node:focus-visible .module-pill { box-shadow: 0 0 0 2px var(--purple-l); }
+.pill-tag {
+  font-style: normal; font-size: 8px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; opacity: 0.75;
+  border: 1px solid currentColor; border-radius: 10px; padding: 1px 5px;
+}
+.module-tip {
+  position: absolute; left: 0; top: 0;
+  transform: translate(-50%, 18px);
+  padding-top: 10px; width: 190px;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+  text-align: left;
+}
+.module-tip-inner {
+  background: #FFFFFF; border: 1px solid rgba(124,58,237,0.25);
+  border-radius: 11px; padding: 11px 13px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+  font-family: var(--font-display); white-space: normal;
+}
+.module-tip-status { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.module-tip-status.live { color: #059669; }
+.module-tip-status.soon { color: #B45309; }
+.module-tip-name { font-size: 13px; font-weight: 700; color: #0A0E1A; margin-bottom: 3px; }
+.module-tip-text { font-size: 12px; line-height: 1.5; color: #475569; }
+.module-tip-inner a { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--purple); }
+.module-node:hover .module-tip,
+.module-node:focus .module-tip,
+.module-node:focus-within .module-tip { opacity: 1; visibility: visible; }
+.erp-hub { animation: hubGlow 5s ease-in-out infinite; }
+.erp-hub::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  border: 1px solid var(--purple-l); opacity: 0;
+  animation: hubRipple 5s ease-out infinite;
+}
+@keyframes hubGlow {
+  0%, 100% { box-shadow: 0 0 36px var(--purple-glow); }
+  50%      { box-shadow: 0 0 56px rgba(124,58,237,0.38); }
+}
+@keyframes hubRipple {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  70%  { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-net .pulse, .erp-hub::after { display: none; }
+  .erp-hub { animation: none; }
+}
+@media (max-width: 640px) { .module-tip { width: 170px; } }
