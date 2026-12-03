@@ -989,3 +989,13 @@ section[id], #hero { scroll-margin-top: 64px; }
   font-family: var(--font-label); font-size: 11px; font-weight: 500; color: #475569;
   background: #F5F3FF; border: 1px solid rgba(124,58,237,0.15); border-radius: 4px; padding: 2px 9px;
 }
+
+
+/* Hero demo: fixed-height card whose answer area fills any spare room */
+#hero .widget-wrap { display: flex; flex-direction: column; }
+#hero .widget-body { flex: 1; display: flex; flex-direction: column; }
+#hero .w-transcript { flex: 1; }
+#hero .widget-note { margin-top: auto; padding-top: 14px; }
+.w-transcript-text:empty::before { content: 'Your answer will appear here…'; color: #94A3B8; }
+.w-timer-wrap { transition: opacity 0.3s; }
+#hero .w-orb-wrap { height: 72px; }
