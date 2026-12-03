@@ -999,3 +999,15 @@ section[id], #hero { scroll-margin-top: 64px; }
 .w-transcript-text:empty::before { content: 'Your answer will appear here…'; color: #94A3B8; }
 .w-timer-wrap { transition: opacity 0.3s; }
 #hero .w-orb-wrap { height: 72px; }
+
+
+/* ── Stats: rolling digits ───────────────────────────────────── */
+.stat-card .stat-num { display: flex; align-items: flex-start; line-height: 1.05; }
+.stat-card .stat-num .count { display: inline-flex; height: 1.05em; overflow: hidden; line-height: 1.05; }
+.stat-card .stat-num .suf { line-height: 1.05; }
+.odo-digit { display: block; height: 1.05em; overflow: hidden; }
+.odo-reel { display: block; transition: transform 1.9s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+.odo-reel span { display: block; height: 1.05em; line-height: 1.05; text-align: center; }
+.odo-sep { display: block; line-height: 1.05; }
+@media (prefers-reduced-motion: reduce) { .odo-reel { transition: none; } }
+.stat-card .stat-num .count, .stat-card .stat-num .count span { color: #0A0E1A; }

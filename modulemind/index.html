@@ -650,6 +650,7 @@
 
   // ── Stats: module tabs and a one-time count-up ───────────────────────────
   (function () {
+    var replayStats = null;
     var tabs = [].slice.call(document.querySelectorAll('#stats [role="tab"]'));
     var panels = [].slice.call(document.querySelectorAll('#stats [role="tabpanel"]'));
     function select(tab) {
@@ -659,6 +660,7 @@
         t.tabIndex = on ? 0 : -1;
       });
       panels.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+      if (tab.id === 'tab-fico' && replayStats) replayStats();
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(t); });
@@ -671,27 +673,67 @@
       });
     });
 
+    // ── Rolling digits: each digit scrolls like an odometer ──────────────
     var counts = [].slice.call(document.querySelectorAll('#stats .count'));
+    if (!counts.length) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!counts.length || reduce || !('IntersectionObserver' in window)) return;
-    counts.forEach(function (el) { el.textContent = '0'; });
-    var done = false;
-    function run() {
-      if (done) return; done = true;
-      var start = null, dur = 1300;
-      function frame(ts) {
-        if (start === null) start = ts;
-        var t = Math.min((ts - start) / dur, 1), e = 1 - Math.pow(1 - t, 3);
-        counts.forEach(function (el) {
-          el.textContent = Math.round(parseInt(el.getAttribute('data-to'), 10) * e).toLocaleString('en-US');
-        });
-        if (t < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
+    var ROW = 1.05;            // em, equals the number's line height
+    var reels = [];
+    counts.forEach(function (el) {
+      var text = parseInt(el.getAttribute('data-to'), 10).toLocaleString('en-US');
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', text);
+      el.textContent = '';
+      text.split('').forEach(function (ch) {
+        var cell = document.createElement('span');
+        cell.setAttribute('aria-hidden', 'true');
+        if (/\d/.test(ch)) {
+          cell.className = 'odo-digit';
+          var reel = document.createElement('span');
+          reel.className = 'odo-reel';
+          for (var i = 0; i < 20; i++) {          // two full turns, so it visibly rolls
+            var n = document.createElement('span');
+            n.textContent = i % 10;
+            reel.appendChild(n);
+          }
+          cell.appendChild(reel);
+          reels.push({ reel: reel, digit: parseInt(ch, 10) });
+        } else {
+          cell.className = 'odo-sep';
+          cell.textContent = ch;
+        }
+        el.appendChild(cell);
+      });
+    });
+    function setTo(r, turns) {
+      r.reel.style.transform = 'translateY(-' + ((r.digit + (turns ? 10 : 0)) * ROW) + 'em)';
     }
-    new IntersectionObserver(function (entries, o) {
-      if (entries[0].isIntersecting) { run(); o.disconnect(); }
-    }, { threshold: 0.4 }).observe(document.getElementById('stats'));
+    function resetAll() {
+      reels.forEach(function (r) { r.reel.style.transition = 'none'; r.reel.style.transitionDelay = '0ms'; setTo(r, false); r.reel.style.transform = 'translateY(0)'; });
+    }
+    function playAll() {
+      void document.body.offsetHeight;
+      reels.forEach(function (r, i) {
+        r.reel.style.transition = '';
+        r.reel.style.transitionDelay = (i * 110) + 'ms';
+        setTo(r, true);
+      });
+    }
+    var playing = false;
+    function replay() {
+      if (reduce) { reels.forEach(function (r) { r.reel.style.transition = 'none'; setTo(r, true); }); return; }
+      resetAll();
+      requestAnimationFrame(function () { requestAnimationFrame(playAll); });
+    }
+    replayStats = replay;
+    if (reduce || !('IntersectionObserver' in window)) { replay(); return; }
+    resetAll();
+    var played = false;
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      if (e.intersectionRatio >= 0.4 && !played) { played = true; replay(); }
+      else if (e.intersectionRatio === 0 && played) { played = false; resetAll(); }
+    }, { threshold: [0, 0.4] }).observe(document.getElementById('stats'));
   })();
 
   // ── Mobile menu ──────────────────────────────────────────────────────────
