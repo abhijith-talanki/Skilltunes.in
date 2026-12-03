@@ -142,12 +142,23 @@
         <button type="button" class="level-btn" data-level="inter" aria-pressed="false">Intermediate</button>
         <button type="button" class="level-btn" data-level="expert" aria-pressed="false">Expert</button>
       </div>
-      <div class="quiz-strip reveal">
-        <div class="quiz-strip-head">
-          <span class="quiz-strip-title" id="levelSummary" aria-live="polite">All levels · 1,158 quiz questions</span>
-          <span class="quiz-modes"><span class="qm-label">Modes</span><span>Practice</span><span>Consultant</span></span>
+      <p class="sr-only" id="levelSummary" aria-live="polite">All levels: 1,724 interview and scenario questions, 1,158 quiz questions</p>
+      <div class="level-panels">
+        <div class="quiz-strip reveal">
+          <div class="quiz-strip-head">
+            <span class="quiz-strip-title">Interview &amp; scenario</span>
+            <span class="strip-total"><span id="intTotal">1,724</span> questions</span>
+          </div>
+          <div class="quiz-types qt-two"><div class="qt-item"><div class="qt-num"><span class="count" data-key="tech" data-to="1466">1,466</span></div><div class="qt-name">Technical <span class="qt-hint">scenario / config</span></div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="sup" data-to="258">258</span></div><div class="qt-name">Support <span class="qt-hint">troubleshooting</span></div></div></div>
         </div>
-        <div class="quiz-types"><div class="qt-item"><div class="qt-num"><span class="count" data-key="mcq" data-to="461">461</span></div><div class="qt-name">Multiple choice</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="fill" data-to="301">301</span></div><div class="qt-name">Fill in the blank</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="tf" data-to="266">266</span></div><div class="qt-name">True/False</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="seq" data-to="130">130</span></div><div class="qt-name">Sequence</div></div></div>
+        <div class="quiz-strip reveal">
+          <div class="quiz-strip-head">
+            <span class="quiz-strip-title">Quiz</span>
+            <span class="strip-total"><span id="quizTotal">1,158</span> questions</span>
+            <span class="quiz-modes"><span class="qm-label">Modes</span><span>Practice</span><span>Consultant</span></span>
+          </div>
+          <div class="quiz-types"><div class="qt-item"><div class="qt-num"><span class="count" data-key="mcq" data-to="461">461</span></div><div class="qt-name">Multiple choice</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="fill" data-to="301">301</span></div><div class="qt-name">Fill in the blank</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="tf" data-to="266">266</span></div><div class="qt-name">True/False</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="seq" data-to="130">130</span></div><div class="qt-name">Sequence</div></div></div>
+        </div>
       </div>
     </div>
     <div class="stats-panel" role="tabpanel" id="panel-mm" aria-labelledby="tab-mm" hidden>
@@ -740,22 +751,37 @@
 
     // ── Level chips: show the counts for the chosen level ────────────────
     var QUIZ = {
-      all:    { label: 'All levels',            total: 1158, mcq: 461, fill: 301, tf: 266, seq: 130 },
-      basic:  { label: 'Basic (easy)',          total: 320,  mcq: 121, fill: 120, tf: 78,  seq: 1 },
-      inter:  { label: 'Intermediate (medium)', total: 511,  mcq: 212, fill: 127, tf: 118, seq: 54 },
-      expert: { label: 'Expert (hard)',         total: 327,  mcq: 128, fill: 54,  tf: 70,  seq: 75 }
+      all:    { label: 'All levels',            qTotal: 1158, mcq: 461, fill: 301, tf: 266, seq: 130 },
+      basic:  { label: 'Basic (easy)',          qTotal: 320,  mcq: 121, fill: 120, tf: 78,  seq: 1 },
+      inter:  { label: 'Intermediate (medium)', qTotal: 511,  mcq: 212, fill: 127, tf: 118, seq: 54 },
+      expert: { label: 'Expert (hard)',         qTotal: 327,  mcq: 128, fill: 54,  tf: 70,  seq: 75 }
+    };
+    var INTERVIEW = {
+      all:    { iTotal: 1724, tech: 1466, sup: 258 },
+      basic:  { iTotal: 325,  tech: 215,  sup: 110 },
+      inter:  { iTotal: 768,  tech: 651,  sup: 117 },
+      expert: { iTotal: 631,  tech: 600,  sup: 31 }
     };
     var levelBtns = [].slice.call(document.querySelectorAll('#stats .level-btn'));
     var summary = document.getElementById('levelSummary');
+    var intTotal = document.getElementById('intTotal');
+    var quizTotal = document.getElementById('quizTotal');
     var typeEls = [].slice.call(document.querySelectorAll('#stats .qt-num .count'));
-    var shown = false;
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
     levelBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var d = QUIZ[btn.getAttribute('data-level')];
-        if (!d) return;
+        var key = btn.getAttribute('data-level');
+        var q = QUIZ[key], i = INTERVIEW[key];
+        if (!q || !i) return;
         levelBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        summary.textContent = d.label + ' · ' + d.total.toLocaleString('en-US') + ' quiz questions';
-        typeEls.forEach(function (el) { el.setAttribute('data-to', d[el.getAttribute('data-key')]); build(el); });
+        intTotal.textContent = fmt(i.iTotal);
+        quizTotal.textContent = fmt(q.qTotal);
+        summary.textContent = q.label + ': ' + fmt(i.iTotal) + ' interview and scenario questions, ' + fmt(q.qTotal) + ' quiz questions';
+        typeEls.forEach(function (el) {
+          var k = el.getAttribute('data-key');
+          el.setAttribute('data-to', k in q ? q[k] : i[k]);
+          build(el);
+        });
         roll(reels.filter(function (r) { return typeEls.indexOf(r.el) > -1; }));
       });
     });

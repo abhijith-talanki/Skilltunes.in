@@ -1103,3 +1103,18 @@ section[id], #hero { scroll-margin-top: 64px; }
   .stats-levels { gap: 6px; }
   .level-btn { font-size: 12.5px; padding: 8px 13px; }
 }
+
+
+/* ── Two panels side by side: interview and quiz ─────────────── */
+.level-panels { display: grid; grid-template-columns: 1fr 1.7fr; gap: 16px; margin-top: 16px; align-items: stretch; }
+.level-panels .quiz-strip { margin-top: 0; }
+.quiz-strip-head { justify-content: flex-start; gap: 12px; }
+.quiz-strip-head .quiz-modes { margin-left: auto; }
+.strip-total {
+  font-family: var(--font-label); font-size: 12px; font-weight: 600; color: #5B21B6;
+  background: #F5F3FF; border-radius: 999px; padding: 3px 11px; font-variant-numeric: tabular-nums;
+}
+.qt-two { grid-template-columns: repeat(2, 1fr); }
+.qt-hint { display: block; font-size: 11px; color: #64748B; margin-top: 1px; }
+@media (max-width: 960px) { .level-panels { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .quiz-strip-head .quiz-modes { margin-left: 0; width: 100%; } }
