@@ -132,9 +132,17 @@
       <div class="stat-cards">
         <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="2882">2,882</span><span class="suf"></span></div><div class="stat-label">FICO questions</div><div class="stat-split"><span>1,700+ interview</span><span>1,100+ quiz</span></div></div>
         <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="22">22</span><span class="suf"></span></div><div class="stat-label">Core FICO topics</div></div>
-        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="1100">1,100</span><span class="suf">+</span></div><div class="stat-label">FICO quiz questions</div><div class="stat-split"><span>461 Multiple choice</span><span>301 Fill in the blank</span><span>266 True/False</span><span>130 Sequence</span></div><div class="stat-foot">Basic, Intermediate &amp; Advanced</div><div class="stat-foot stat-foot-2">Practice &amp; Consultant modes</div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="1100">1,100</span><span class="suf">+</span></div><div class="stat-label">FICO quiz questions</div></div>
         <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="100">100</span><span class="suf">%</span></div><div class="stat-label">Free to start</div></div>
       </div>
+      <div class="quiz-strip reveal">
+        <div class="quiz-strip-head">
+          <span class="quiz-strip-title">Quiz types</span>
+          <span class="quiz-modes"><span class="qm-label">Modes</span><span>Practice</span><span>Consultant</span></span>
+        </div>
+        <div class="quiz-types"><div class="qt-item"><div class="qt-num"><span class="count" data-to="461">461</span></div><div class="qt-name">Multiple choice</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-to="301">301</span></div><div class="qt-name">Fill in the blank</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-to="266">266</span></div><div class="qt-name">True/False</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-to="130">130</span></div><div class="qt-name">Sequence</div></div></div>
+      </div>
+      <div class="stats-levels"><span class="stats-levels-label">Difficulty levels</span><span class="level-chip">Basic</span><span class="level-chip">Intermediate</span><span class="level-chip">Advanced</span></div>
     </div>
     <div class="stats-panel" role="tabpanel" id="panel-mm" aria-labelledby="tab-mm" hidden>
       <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">MM — Materials Management</span></div>
@@ -680,6 +688,7 @@
     var ROW = 1.05;            // em, equals the number's line height
     var reels = [];
     counts.forEach(function (el) {
+      var idx = 0;
       var text = parseInt(el.getAttribute('data-to'), 10).toLocaleString('en-US');
       el.setAttribute('role', 'img');
       el.setAttribute('aria-label', text);
@@ -697,7 +706,7 @@
             reel.appendChild(n);
           }
           cell.appendChild(reel);
-          reels.push({ reel: reel, digit: parseInt(ch, 10) });
+          reels.push({ reel: reel, digit: parseInt(ch, 10), idx: idx++ });
         } else {
           cell.className = 'odo-sep';
           cell.textContent = ch;
@@ -715,7 +724,7 @@
       void document.body.offsetHeight;
       reels.forEach(function (r, i) {
         r.reel.style.transition = '';
-        r.reel.style.transitionDelay = (i * 110) + 'ms';
+        r.reel.style.transitionDelay = (r.idx * 110) + 'ms';
         setTo(r, true);
       });
     }
