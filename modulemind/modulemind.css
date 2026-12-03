@@ -775,3 +775,36 @@ footer {
   .acc-side { flex-direction: column-reverse; align-items: flex-end; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .acc-body { animation: none; } .acc-chev { transition: none; } }
+
+
+/* ── FICO panel: stats, learning path, topics ────────────────── */
+.acc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+.acc-stat {
+  background: #F5F3FF; border: 1px solid rgba(124,58,237,0.15); border-radius: 11px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 2px;
+}
+.acc-stat strong { font-size: 22px; font-weight: 800; color: #0A0E1A; line-height: 1.1; }
+.acc-stat span { font-size: 12px; color: #64748B; }
+.acc-sub { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple); margin: 0 0 10px; }
+.acc-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 24px; padding: 0; }
+.acc-step {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  border: 1px solid rgba(124,58,237,0.2); border-radius: 11px; padding: 12px 14px; background: #FFFFFF;
+}
+.acc-step:not(:last-child)::after {
+  content: ''; position: absolute; left: 100%; top: 50%; width: 22px; height: 2px;
+  background: linear-gradient(90deg, rgba(124,58,237,0.5), rgba(124,58,237,0.15));
+}
+.acc-step-num {
+  flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--purple); color: #FFFFFF; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.acc-step-name { font-size: 14px; font-weight: 700; color: #0A0E1A; }
+.acc-topics { margin-top: 0; margin-bottom: 4px; }
+.acc-topics .topic-tag { font-size: 12px; padding: 5px 11px; }
+@media (max-width: 640px) {
+  .acc-stats { grid-template-columns: repeat(2, 1fr); }
+  .acc-steps { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .acc-step:not(:last-child)::after { display: none; }
+}
