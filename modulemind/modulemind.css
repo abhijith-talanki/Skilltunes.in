@@ -863,3 +863,18 @@ footer {
   .constellation-wrap .erp-hub { width: 84px; height: 84px; }
   .constellation-wrap .erp-hub-text { font-size: 12px; }
 }
+
+
+/* ── Diagram: five modules, evenly spaced (72 degrees apart) ─── */
+.node-1 { transform: translate(0px, -140px); }
+.node-2 { transform: translate(133px, -43px); }
+.node-3 { transform: translate(82px, 113px); }
+.node-4 { transform: translate(-82px, 113px); }
+.node-5 { transform: translate(-133px, -43px); }
+@media (max-width: 640px) {
+  .node-1 { transform: translate(0px, -109px); }
+  .node-2 { transform: translate(104px, -34px); }
+  .node-3 { transform: translate(64px, 88px); }
+  .node-4 { transform: translate(-64px, 88px); }
+  .node-5 { transform: translate(-104px, -34px); }
+}
