@@ -119,29 +119,51 @@
 
 <!-- ─── STATS ─────────────────────────────────────────────────────────────── -->
 <section id="stats">
-  <div class="stats-label reveal">FICO · live today</div>
-  <div class="stat-item reveal">
-    <div class="stat-num">1,400<span>+</span></div>
-    <div class="stat-label">FICO Quiz &amp; Interview Questions</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-num">17</div>
-    <div class="stat-label">Core FICO Topics</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-num">49</div>
-    <div class="stat-label">Real SAP T-Codes</div>
-  </div>
-  <div class="stat-item reveal">
-    <div class="stat-num">100<span>%</span></div>
-    <div class="stat-label">Free to Start</div>
-  </div>
-  <div class="stats-soon reveal">
-    <span>Next up, with their own stats at launch:</span>
-    <span class="module-pill pill-mm soon"><span class="pill-soon-dot"></span>MM</span>
-    <span class="module-pill pill-sd soon"><span class="pill-soon-dot"></span>SD</span>
-    <span class="module-pill pill-pm soon"><span class="pill-soon-dot"></span>PM</span>
-    <span class="module-pill pill-abap soon"><span class="pill-soon-dot"></span>ABAP</span>
+  <div class="stats-inner">
+    <div class="stats-tabs" role="tablist" aria-label="Stats by module">
+      <button class="stats-tab" type="button" role="tab" id="tab-fico" aria-controls="panel-fico" aria-selected="true" tabindex="0">FICO</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-mm" aria-controls="panel-mm" aria-selected="false" tabindex="-1">MM</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-sd" aria-controls="panel-sd" aria-selected="false" tabindex="-1">SD</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1">PM</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-abap" aria-controls="panel-abap" aria-selected="false" tabindex="-1">ABAP</button>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-fico" aria-labelledby="tab-fico">
+      <div class="stats-panel-head"><span class="stats-chip live">Live today</span><span class="stats-panel-title">FICO — Financial Accounting &amp; Controlling</span></div>
+      <div class="stat-cards">
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="1400">1,400</span><span class="suf">+</span></div><div class="stat-label">FICO quiz &amp; interview questions</div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="17">17</span><span class="suf"></span></div><div class="stat-label">Core FICO topics</div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="49">49</span><span class="suf"></span></div><div class="stat-label">Real SAP T-codes</div></div>
+        <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="100">100</span><span class="suf">%</span></div><div class="stat-label">Free to start</div></div>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-mm" aria-labelledby="tab-mm" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">MM — Materials Management</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Procure-to-pay</div>
+        <p>Materials Management is being built. Question counts, topics and T-codes will appear here when MM goes live.</p>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-sd" aria-labelledby="tab-sd" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">SD — Sales &amp; Distribution</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Order-to-cash</div>
+        <p>Sales &amp; Distribution is being built. Question counts, topics and T-codes will appear here when SD goes live.</p>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-pm" aria-labelledby="tab-pm" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">PM — Plant Maintenance</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Maintain-and-repair</div>
+        <p>Plant Maintenance is being built. Question counts, topics and T-codes will appear here when PM goes live.</p>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-abap" aria-labelledby="tab-abap" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">ABAP — Development</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Code, extend, debug</div>
+        <p>Development is being built. Question counts, topics and T-codes will appear here when ABAP goes live.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -623,6 +645,53 @@
       }
     }
     setTimeout(step, 900);
+  })();
+
+
+  // ── Stats: module tabs and a one-time count-up ───────────────────────────
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('#stats [role="tab"]'));
+    var panels = [].slice.call(document.querySelectorAll('#stats [role="tabpanel"]'));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+        if (n === null) return;
+        e.preventDefault();
+        var next = tabs[(n + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+
+    var counts = [].slice.call(document.querySelectorAll('#stats .count'));
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!counts.length || reduce || !('IntersectionObserver' in window)) return;
+    counts.forEach(function (el) { el.textContent = '0'; });
+    var done = false;
+    function run() {
+      if (done) return; done = true;
+      var start = null, dur = 1300;
+      function frame(ts) {
+        if (start === null) start = ts;
+        var t = Math.min((ts - start) / dur, 1), e = 1 - Math.pow(1 - t, 3);
+        counts.forEach(function (el) {
+          el.textContent = Math.round(parseInt(el.getAttribute('data-to'), 10) * e).toLocaleString('en-US');
+        });
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (entries, o) {
+      if (entries[0].isIntersecting) { run(); o.disconnect(); }
+    }, { threshold: 0.4 }).observe(document.getElementById('stats'));
   })();
 
   // ── Mobile menu ──────────────────────────────────────────────────────────
