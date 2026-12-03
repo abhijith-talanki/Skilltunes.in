@@ -135,16 +135,19 @@
         <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="1100">1,100</span><span class="suf">+</span></div><div class="stat-label">FICO quiz questions</div></div>
         <div class="stat-card reveal"><div class="stat-num"><span class="count" data-to="100">100</span><span class="suf">%</span></div><div class="stat-label">Free to start</div></div>
       </div>
+      <div class="stats-levels" role="group" aria-label="Choose a difficulty level">
+        <span class="stats-levels-label">Level</span>
+        <button type="button" class="level-btn" data-level="all" aria-pressed="true">All</button>
+        <button type="button" class="level-btn" data-level="basic" aria-pressed="false">Basic</button>
+        <button type="button" class="level-btn" data-level="inter" aria-pressed="false">Intermediate</button>
+        <button type="button" class="level-btn" data-level="expert" aria-pressed="false">Expert</button>
+      </div>
       <div class="quiz-strip reveal">
         <div class="quiz-strip-head">
-          <span class="quiz-strip-title">Quiz questions by level</span>
+          <span class="quiz-strip-title" id="levelSummary" aria-live="polite">All levels · 1,158 quiz questions</span>
           <span class="quiz-modes"><span class="qm-label">Modes</span><span>Practice</span><span>Consultant</span></span>
         </div>
-        <table class="quiz-table">
-          <thead><tr><th scope="col"><span class="sr-only">Quiz type</span></th><th scope="col">Basic<span class="lv-sub">easy</span></th><th scope="col"><span class="lv-full">Intermediate</span><span class="lv-short">Inter.</span><span class="lv-sub">medium</span></th><th scope="col">Expert<span class="lv-sub">hard</span></th><th scope="col" class="qt-total">Total</th></tr></thead>
-          <tbody><tr><th scope="row">Multiple choice</th><td>121</td><td>212</td><td>128</td><td class="qt-total">461</td></tr><tr><th scope="row">Fill in the blank</th><td>120</td><td>127</td><td>54</td><td class="qt-total">301</td></tr><tr><th scope="row">True/False</th><td>78</td><td>118</td><td>70</td><td class="qt-total">266</td></tr><tr><th scope="row">Sequence</th><td>1</td><td>54</td><td>75</td><td class="qt-total">130</td></tr></tbody>
-          <tfoot><tr><th scope="row">Total</th><td>320</td><td>511</td><td>327</td><td class="qt-total">1,158</td></tr></tfoot>
-        </table>
+        <div class="quiz-types"><div class="qt-item"><div class="qt-num"><span class="count" data-key="mcq" data-to="461">461</span></div><div class="qt-name">Multiple choice</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="fill" data-to="301">301</span></div><div class="qt-name">Fill in the blank</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="tf" data-to="266">266</span></div><div class="qt-name">True/False</div></div><div class="qt-item"><div class="qt-num"><span class="count" data-key="seq" data-to="130">130</span></div><div class="qt-name">Sequence</div></div></div>
       </div>
     </div>
     <div class="stats-panel" role="tabpanel" id="panel-mm" aria-labelledby="tab-mm" hidden>
@@ -690,7 +693,8 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var ROW = 1.05;            // em, equals the number's line height
     var reels = [];
-    counts.forEach(function (el) {
+    function build(el) {
+      reels = reels.filter(function (r) { return r.el !== el; });
       var idx = 0;
       var text = parseInt(el.getAttribute('data-to'), 10).toLocaleString('en-US');
       el.setAttribute('role', 'img');
@@ -709,42 +713,60 @@
             reel.appendChild(n);
           }
           cell.appendChild(reel);
-          reels.push({ reel: reel, digit: parseInt(ch, 10), idx: idx++ });
+          reels.push({ el: el, reel: reel, digit: parseInt(ch, 10), idx: idx++ });
         } else {
           cell.className = 'odo-sep';
           cell.textContent = ch;
         }
         el.appendChild(cell);
       });
-    });
-    function setTo(r, turns) {
-      r.reel.style.transform = 'translateY(-' + ((r.digit + (turns ? 10 : 0)) * ROW) + 'em)';
     }
-    function resetAll() {
-      reels.forEach(function (r) { r.reel.style.transition = 'none'; r.reel.style.transitionDelay = '0ms'; setTo(r, false); r.reel.style.transform = 'translateY(0)'; });
+    counts.forEach(build);
+    function land(r) { r.reel.style.transform = 'translateY(-' + ((r.digit + 10) * ROW) + 'em)'; }
+    function zero(list) {
+      list.forEach(function (r) { r.reel.style.transition = 'none'; r.reel.style.transitionDelay = '0ms'; r.reel.style.transform = 'translateY(0)'; });
     }
-    function playAll() {
+    function play(list) {
       void document.body.offsetHeight;
-      reels.forEach(function (r, i) {
-        r.reel.style.transition = '';
-        r.reel.style.transitionDelay = (r.idx * 110) + 'ms';
-        setTo(r, true);
-      });
+      list.forEach(function (r) { r.reel.style.transition = ''; r.reel.style.transitionDelay = (r.idx * 110) + 'ms'; land(r); });
     }
-    var playing = false;
-    function replay() {
-      if (reduce) { reels.forEach(function (r) { r.reel.style.transition = 'none'; setTo(r, true); }); return; }
-      resetAll();
-      requestAnimationFrame(function () { requestAnimationFrame(playAll); });
+    function roll(list) {
+      if (reduce) { list.forEach(function (r) { r.reel.style.transition = 'none'; land(r); }); return; }
+      zero(list);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { play(list); }); });
     }
+    function replay() { roll(reels.slice()); }
     replayStats = replay;
+
+    // ── Level chips: show the counts for the chosen level ────────────────
+    var QUIZ = {
+      all:    { label: 'All levels',            total: 1158, mcq: 461, fill: 301, tf: 266, seq: 130 },
+      basic:  { label: 'Basic (easy)',          total: 320,  mcq: 121, fill: 120, tf: 78,  seq: 1 },
+      inter:  { label: 'Intermediate (medium)', total: 511,  mcq: 212, fill: 127, tf: 118, seq: 54 },
+      expert: { label: 'Expert (hard)',         total: 327,  mcq: 128, fill: 54,  tf: 70,  seq: 75 }
+    };
+    var levelBtns = [].slice.call(document.querySelectorAll('#stats .level-btn'));
+    var summary = document.getElementById('levelSummary');
+    var typeEls = [].slice.call(document.querySelectorAll('#stats .qt-num .count'));
+    var shown = false;
+    levelBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var d = QUIZ[btn.getAttribute('data-level')];
+        if (!d) return;
+        levelBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        summary.textContent = d.label + ' · ' + d.total.toLocaleString('en-US') + ' quiz questions';
+        typeEls.forEach(function (el) { el.setAttribute('data-to', d[el.getAttribute('data-key')]); build(el); });
+        roll(reels.filter(function (r) { return typeEls.indexOf(r.el) > -1; }));
+      });
+    });
+
     if (reduce || !('IntersectionObserver' in window)) { replay(); return; }
-    resetAll();
+    zero(reels);
     var played = false;
     new IntersectionObserver(function (entries) {
       var e = entries[0];
       if (e.intersectionRatio >= 0.4 && !played) { played = true; replay(); }
-      else if (e.intersectionRatio === 0 && played) { played = false; resetAll(); }
+      else if (e.intersectionRatio === 0 && played) { played = false; zero(reels); }
     }, { threshold: [0, 0.4] }).observe(document.getElementById('stats'));
   })();
 
