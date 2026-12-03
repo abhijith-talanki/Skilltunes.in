@@ -16,7 +16,8 @@
   --dim:         #475569;
   --white:       #FFFFFF;
   --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+  --font-card:    'Poppins', system-ui, sans-serif;
+  --font-label:   'Poppins', system-ui, sans-serif;
   --r:            14px;
 }
 
@@ -35,7 +36,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 img { display: block; max-width: 100%; }
 
 /* ── Utility ─────────────────────────────────────────────────── */
-.mono { font-family: var(--font-mono); }
+.mono { font-family: var(--font-label); }
 .tag-pill {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--purple-dim); border: 1px solid var(--border);
@@ -308,7 +309,7 @@ nav.scrolled {
   margin-top: 16px; display: flex; flex-wrap: wrap; gap: 7px;
 }
 .tcode {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  font-family: var(--font-label); font-size: 11px; font-weight: 600;
   color: var(--purple); background: #F5F3FF;
   border: 1px solid rgba(124,58,237,0.25);
   padding: 3px 9px; border-radius: 5px;
@@ -346,7 +347,7 @@ nav.scrolled {
   z-index: 1;
 }
 .module-pill {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  font-family: var(--font-label); font-size: 11px; font-weight: 700;
   padding: 7px 13px; border-radius: 8px;
   border: 1px solid; white-space: nowrap;
   animation: nodeBreath 3s ease-in-out infinite;
@@ -391,7 +392,7 @@ nav.scrolled {
 .module-card:hover { border-color: var(--purple); transform: translateY(-3px); box-shadow: 0 10px 32px rgba(124,58,237,0.18); }
 .module-card.dim { opacity: 0.72; }
 .module-card-code {
-  font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  font-family: var(--font-label); font-size: 13px; font-weight: 700;
   margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .module-card h4 { font-size: 15px; font-weight: 700; color: #0A0E1A; margin-bottom: 6px; }
@@ -465,7 +466,7 @@ nav.scrolled {
 }
 .how-card:hover { border-color: var(--purple); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(124,58,237,0.18); }
 .how-step {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  font-family: var(--font-label); font-size: 11px; font-weight: 700;
   color: var(--purple);
   letter-spacing: 0.08em; margin-bottom: 16px;
 }
@@ -635,7 +636,7 @@ footer {
 }
 .module-card-link:hover { text-decoration: underline; }
 .widget-module {
-  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  font-family: var(--font-label); font-size: 10px; font-weight: 700;
   letter-spacing: 0.06em; padding: 3px 10px; border-radius: 20px;
   border: 1px solid; transition: color 0.4s, border-color 0.4s, background 0.4s;
 }
@@ -808,3 +809,23 @@ footer {
   .acc-steps { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .acc-step:not(:last-child)::after { display: none; }
 }
+
+
+/* ── Poppins: card titles and small labels ───────────────────── */
+.feature-card h3, .how-card h3, .qa-card h3, .module-tip-name, .module-card h4,
+.acc-group h5, .acc-sub, .acc-step-name, .acc-stat strong, .acc-tag,
+.phase-row h4, .pricing-tier, .pricing-price, .module-card-code { font-family: var(--font-card); }
+.feature-card h3, .how-card h3, .qa-card h3, .module-tip-name, .acc-group h5,
+.acc-sub, .acc-step-name, .phase-row h4, .pricing-tier, .module-card-code { font-weight: 600; }
+.pricing-price, .acc-stat strong { font-weight: 700; }
+.acc-tag { font-weight: 500; }
+.module-card-code { font-size: 14px; }
+.qa-card h3 { line-height: 1.45; }
+
+.mono, .tcode, .topic-tag, .soon-badge, .acc-badge, .pill-tag, .module-pill, .tag-pill,
+.section-label, .widget-module, .widget-badge, .how-step, .pricing-badge,
+.module-tip-status, .stats-label { font-family: var(--font-label); }
+.tcode, .topic-tag { font-weight: 500; }
+.tcode { font-size: 10.5px; }
+.module-pill { font-weight: 600; }
+.soon-badge, .acc-badge.live { letter-spacing: 0.06em; }
