@@ -40,3 +40,66 @@ section[style*="var(--surface)"] { background: rgba(20, 25, 41, 0.55) !important
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; will-change: auto; }
 }
+
+/* ── Cards that slide in from the sides on scroll (see slide.js) ── */
+.slide-clip { overflow-x: clip; }
+.slide-card {
+  --p: 1;
+  --sx: 0px; --sy: 0px;
+  translate: calc((1 - var(--p)) * var(--sx)) calc((1 - var(--p)) * var(--sy));
+  opacity: calc(0.15 + var(--p) * 0.85);
+  will-change: translate, opacity;
+}
+.slide-grid > .slide-card:nth-child(3n + 1) { --sx: -150px; }
+.slide-grid > .slide-card:nth-child(3n + 2) { --sy: 90px; }
+.slide-grid > .slide-card:nth-child(3n)     { --sx: 150px; }
+@media (max-width: 820px) {
+  .slide-grid > .slide-card:nth-child(odd)  { --sx: -90px; --sy: 0px; }
+  .slide-grid > .slide-card:nth-child(even) { --sx: 90px;  --sy: 0px; }
+}
+@media (prefers-reduced-motion: reduce) { .slide-card { translate: none; opacity: 1; will-change: auto; } }
+
+/* ── Glowing green and purple border (shared) ── */
+@property --glow-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card {
+  --glow-angle: 0deg;
+  position: relative; overflow: visible; isolation: isolate;
+  border: 1px solid transparent;
+  box-shadow: -6px -4px 22px rgba(124, 58, 237, 0.34), 6px 6px 22px rgba(16, 185, 129, 0.26), 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+:is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--glow-angle), #7C3AED, #A78BFA 18%, #10B981 50%, #34D399 62%, #7C3AED 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: glowTurn 9s linear infinite;
+}
+:is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card:hover {
+  border-color: transparent;
+  box-shadow: -8px -6px 30px rgba(124, 58, 237, 0.5), 8px 8px 30px rgba(16, 185, 129, 0.4), 0 10px 32px rgba(0, 0, 0, 0.3);
+}
+@keyframes glowTurn { to { --glow-angle: 360deg; } }
+@media (max-width: 640px) {
+  :is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card { box-shadow: -4px -3px 16px rgba(124, 58, 237, 0.3), 4px 4px 16px rgba(16, 185, 129, 0.22), 0 6px 20px rgba(0, 0, 0, 0.28); }
+}
+@media (prefers-reduced-motion: reduce) { :is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card::before { animation: none; } }
+
+/* ── Module list: the open (selected) row glows ── */
+.mod-acc { position: relative; isolation: isolate; --glow-angle: 0deg; }
+.mod-acc::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--glow-angle), #7C3AED, #A78BFA 18%, #10B981 50%, #34D399 62%, #7C3AED 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.35s ease;
+  animation: glowTurn 9s linear infinite;
+}
+.mod-acc[open] {
+  border-color: transparent;
+  box-shadow: -6px -4px 22px rgba(124, 58, 237, 0.34), 6px 6px 22px rgba(16, 185, 129, 0.26), 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+.mod-acc[open]::before { opacity: 1; }
+@media (max-width: 640px) {
+  .mod-acc[open] { box-shadow: -4px -3px 16px rgba(124, 58, 237, 0.3), 4px 4px 16px rgba(16, 185, 129, 0.22), 0 6px 20px rgba(0, 0, 0, 0.28); }
+}
+@media (prefers-reduced-motion: reduce) { .mod-acc::before { animation: none; transition: none; } }
