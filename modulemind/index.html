@@ -870,7 +870,6 @@
   // Static fallback mirrors the real DB defaults (backend/routes/admin_routes.py)
   // — used only if the live endpoint above is unreachable.
   const FALLBACK_PLANS = [
-    { id: 'weekly',     name: 'Weekly',   duration_days: 7,   price_inr: 199,  original_price_inr: 199,  price_usd: 3.99,  original_price_usd: 3.99,  popular: false },
     { id: 'monthly',    name: 'Monthly',  duration_days: 30,  price_inr: 599,  original_price_inr: 599,  price_usd: 7.99,  original_price_usd: 7.99,  popular: false },
     { id: 'three_month',name: '3 Months', duration_days: 90,  price_inr: 1499, original_price_inr: 1499, price_usd: 19.99, original_price_usd: 19.99, popular: true  },
     { id: 'six_month',  name: '6 Months', duration_days: 180, price_inr: 2999, original_price_inr: 2999, price_usd: 35.94, original_price_usd: 35.94, popular: false },
@@ -947,7 +946,7 @@
       const res = await fetch(`${API_BASE_URL}/api/subscription-plans`, { signal: AbortSignal.timeout(5000) });
       if (!res.ok) throw new Error('bad response');
       const data = await res.json();
-      const plans = (data.plans || data || []).filter(p => p.is_active !== false && p.id !== 'free_trial');
+      const plans = (data.plans || data || []).filter(p => p.is_active !== false && p.id !== 'free_trial' && p.id !== 'weekly' && p.duration_days !== 7);
       loadedPlans = plans.length ? plans : FALLBACK_PLANS;
     } catch (e) {
       loadedPlans = FALLBACK_PLANS;
