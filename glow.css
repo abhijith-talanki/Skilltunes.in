@@ -61,28 +61,28 @@ section[style*="var(--surface)"] { background: rgba(20, 25, 41, 0.55) !important
 
 /* ── Glowing green and purple border (shared) ── */
 @property --glow-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.card.glow-card, .feature-card.glow-card {
+:is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card {
   --glow-angle: 0deg;
   position: relative; overflow: visible; isolation: isolate;
   border: 1px solid transparent;
   box-shadow: -6px -4px 22px rgba(124, 58, 237, 0.34), 6px 6px 22px rgba(16, 185, 129, 0.26), 0 8px 28px rgba(0, 0, 0, 0.28);
 }
-.card.glow-card::before, .feature-card.glow-card::before {
+:is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card::before {
   content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
   background: conic-gradient(from var(--glow-angle), #7C3AED, #A78BFA 18%, #10B981 50%, #34D399 62%, #7C3AED 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   animation: glowTurn 9s linear infinite;
 }
-.card.glow-card:hover, .feature-card.glow-card:hover {
+:is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card:hover {
   border-color: transparent;
   box-shadow: -8px -6px 30px rgba(124, 58, 237, 0.5), 8px 8px 30px rgba(16, 185, 129, 0.4), 0 10px 32px rgba(0, 0, 0, 0.3);
 }
 @keyframes glowTurn { to { --glow-angle: 360deg; } }
 @media (max-width: 640px) {
-  .card.glow-card, .feature-card.glow-card { box-shadow: -4px -3px 16px rgba(124, 58, 237, 0.3), 4px 4px 16px rgba(16, 185, 129, 0.22), 0 6px 20px rgba(0, 0, 0, 0.28); }
+  :is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card { box-shadow: -4px -3px 16px rgba(124, 58, 237, 0.3), 4px 4px 16px rgba(16, 185, 129, 0.22), 0 6px 20px rgba(0, 0, 0, 0.28); }
 }
-@media (prefers-reduced-motion: reduce) { .card.glow-card::before, .feature-card.glow-card::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.card, .feature-card, .how-card, .pricing-card, .qa-card).glow-card::before { animation: none; } }
 
 /* ── Module list: the open (selected) row glows ── */
 .mod-acc { position: relative; isolation: isolate; --glow-angle: 0deg; }

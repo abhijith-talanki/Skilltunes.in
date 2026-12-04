@@ -11,7 +11,7 @@
 
   <link rel="stylesheet" href="/phone.css?v=20261204">
   <link rel="stylesheet" href="/modulemind/modulemind.css?v=20261204">
-  <link rel="stylesheet" href="/glow.css?v=20261206">
+  <link rel="stylesheet" href="/glow.css?v=20261207">
 </head>
 <body>
 
@@ -495,19 +495,19 @@
     <h2>Three steps from first login to interview-ready</h2>
   </div>
   <div class="how-grid">
-    <div class="how-card reveal" style="position:relative;">
+    <div class="how-card reveal glow-card" style="position:relative;">
       <div class="how-step">STEP 01</div>
       <h3>Pick your topic</h3>
       <p>22 topics across Foundations, Core FI, Controlling, and Reporting — each with its own quiz bank, T-code library, and interview questions.</p>
       <div class="how-connector">→</div>
     </div>
-    <div class="how-card reveal" style="position:relative;">
+    <div class="how-card reveal glow-card" style="position:relative;">
       <div class="how-step">STEP 02</div>
       <h3>Practice your way</h3>
       <p>Run an adaptive quiz to test your knowledge, browse the T-code &amp; Q&amp;A library, or jump into an AI mock interview to test how you sound under pressure.</p>
       <div class="how-connector">→</div>
     </div>
-    <div class="how-card reveal">
+    <div class="how-card reveal glow-card">
       <div class="how-step">STEP 03</div>
       <h3>Track your gaps</h3>
       <p>Your Learning Roadmap and Insights dashboard show exactly which topics need more time — so every session is targeted, not random.</p>
@@ -528,7 +528,7 @@
   </div>
   <p class="pricing-trial-note reveal">New accounts get a 10-day free trial of AI Mock Interviews before you subscribe.</p>
   <div class="pricing-grid" id="pricingGrid">
-    <div class="pricing-card reveal">
+    <div class="pricing-card reveal glow-card">
       <div class="pricing-tier">Free</div>
       <div class="pricing-price">₹0</div>
       <div class="pricing-desc">To get a feel for the platform.</div>
@@ -923,7 +923,7 @@
     plans.forEach(plan => {
       const { price, original, symbol, label, period } = fmtPrice(plan, currency);
       const card = document.createElement('div');
-      card.className = 'pricing-card reveal visible' + (plan.popular ? ' featured' : '');
+      card.className = 'pricing-card glow-card reveal visible' + (plan.popular ? ' featured' : '');
       card.setAttribute('data-plan', plan.id);
       const strike = original && original > price
         ? `<div class="pricing-strike">${symbol}${original}</div>` : '';
