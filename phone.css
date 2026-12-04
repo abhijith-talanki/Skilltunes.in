@@ -21,8 +21,16 @@
 @keyframes phoneFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 
 @media (max-width: 640px) {
-  .phone-stack { height: auto; display: flex; justify-content: center; }
-  .phone-stack .phone-side { display: none; }
-  .phone-stack .phone-main { position: relative; left: auto; transform: none; --w: min(270px, 74vw); }
+  /* Phones: the two back screens start behind the middle one and slide out with the scroll.
+     --p goes from 0 (stacked) to 1 (fanned). Without JavaScript it stays at 1, the finished layout. */
+  .phone-stack { --p: 1; height: auto; display: flex; justify-content: center; padding-bottom: 6px; }
+  .phone-stack .phone-main { position: relative; left: auto; top: auto; transform: none; --w: min(250px, 66vw); z-index: 3; }
+  .phone-stack .phone-side {
+    --w: min(214px, 57vw); display: block; top: 44px; left: 50%; will-change: transform;
+  }
+  .phone-stack .phone-left  { transform: translateX(-50%) translateX(calc(var(--p) * -1 * min(40vw, 165px))) rotate(calc(var(--p) * -7deg)); }
+  .phone-stack .phone-right { transform: translateX(-50%) translateX(calc(var(--p) * min(40vw, 165px))) rotate(calc(var(--p) * 7deg)); }
+  .phone-stack .phone-side img { filter: brightness(calc(0.55 + var(--p) * 0.25)); }
+  .phone-stack .phone-left, .phone-stack .phone-right { right: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .phone-main { animation: none; } }
