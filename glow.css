@@ -83,3 +83,23 @@ section[style*="var(--surface)"] { background: rgba(20, 25, 41, 0.55) !important
   .card.glow-card, .feature-card.glow-card { box-shadow: -4px -3px 16px rgba(124, 58, 237, 0.3), 4px 4px 16px rgba(16, 185, 129, 0.22), 0 6px 20px rgba(0, 0, 0, 0.28); }
 }
 @media (prefers-reduced-motion: reduce) { .card.glow-card::before, .feature-card.glow-card::before { animation: none; } }
+
+/* ── Module list: the open (selected) row glows ── */
+.mod-acc { position: relative; isolation: isolate; --glow-angle: 0deg; }
+.mod-acc::before {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--glow-angle), #7C3AED, #A78BFA 18%, #10B981 50%, #34D399 62%, #7C3AED 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.35s ease;
+  animation: glowTurn 9s linear infinite;
+}
+.mod-acc[open] {
+  border-color: transparent;
+  box-shadow: -6px -4px 22px rgba(124, 58, 237, 0.34), 6px 6px 22px rgba(16, 185, 129, 0.26), 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+.mod-acc[open]::before { opacity: 1; }
+@media (max-width: 640px) {
+  .mod-acc[open] { box-shadow: -4px -3px 16px rgba(124, 58, 237, 0.3), 4px 4px 16px rgba(16, 185, 129, 0.22), 0 6px 20px rgba(0, 0, 0, 0.28); }
+}
+@media (prefers-reduced-motion: reduce) { .mod-acc::before { animation: none; transition: none; } }
