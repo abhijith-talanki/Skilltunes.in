@@ -34,3 +34,6 @@
   .phone-stack .phone-left, .phone-stack .phone-right { right: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .phone-main { animation: none; } }
+
+/* The cut-off side phones must never create sideways scrolling */
+#product { overflow-x: clip; }
