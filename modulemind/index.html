@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/phone.css?v=20261204">
-  <link rel="stylesheet" href="/modulemind/modulemind.css?v=20261204">
+  <link rel="stylesheet" href="/modulemind/modulemind.css?v=20261211">
   <link rel="stylesheet" href="/glow.css?v=20261209">
   <link rel="stylesheet" href="/menu.css?v=20261208">
 </head>
@@ -902,8 +902,18 @@
     if (loadingEl) loadingEl.remove();
     document.querySelectorAll('.pricing-card[data-plan]').forEach(el => el.remove());
 
+    // price per day, compared with the shortest plan (monthly)
+    const perDayOf = (pl) => { const f = fmtPrice(pl, currency); return pl.duration_days > 0 ? f.price / pl.duration_days : 0; };
+    const shortest = plans.reduce((a, b) => (!a || b.duration_days < a.duration_days ? b : a), null);
+    const basePerDay = shortest ? perDayOf(shortest) : 0;
+    const fmtPerDay = (v) => (currency === 'INR' ? '₹' : '$') + v.toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
     plans.forEach(plan => {
       const { price, original, symbol, label, period } = fmtPrice(plan, currency);
+      const perDay = perDayOf(plan);
+      const savePct = basePerDay > 0 ? Math.round((1 - perDay / basePerDay) * 100) : 0;
+      const perDayHtml = perDay > 0
+        ? `<div class="pricing-perday"><strong>${fmtPerDay(perDay)}</strong> / day${savePct > 0 ? `<span class="pricing-save">Save ${savePct}% vs ${shortest.name.toLowerCase()}</span>` : ''}</div>` : '';
       const card = document.createElement('div');
       card.className = 'pricing-card glow-card reveal visible' + (plan.popular ? ' featured' : '');
       card.setAttribute('data-plan', plan.id);
@@ -914,6 +924,7 @@
         <div class="pricing-tier">${label}</div>
         ${strike}
         <div class="pricing-price"><sup>${symbol}</sup>${price}<sub>${period}</sub></div>
+        ${perDayHtml}
         <div class="pricing-tax">${currency === 'INR' ? 'incl. GST' : 'Local taxes may apply'}</div>
         <div class="pricing-desc">Full access to one module, billed ${label.toLowerCase()}.</div>
         <ul class="pricing-features">
