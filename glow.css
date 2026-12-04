@@ -103,3 +103,15 @@ section[style*="var(--surface)"] { background: rgba(20, 25, 41, 0.55) !important
   .mod-acc[open] { box-shadow: -4px -3px 16px rgba(124, 58, 237, 0.3), 4px 4px 16px rgba(16, 185, 129, 0.22), 0 6px 20px rgba(0, 0, 0, 0.28); }
 }
 @media (prefers-reduced-motion: reduce) { .mod-acc::before { animation: none; transition: none; } }
+
+/* ── "Land it." in the hero headline: purple and green glow that gently breathes ── */
+.hero-headline em {
+  display: inline-block;
+  filter: drop-shadow(-3px 0 10px rgba(124, 58, 237, 0.65)) drop-shadow(3px 0 10px rgba(16, 185, 129, 0.55));
+  animation: landGlow 3.4s ease-in-out infinite alternate;
+}
+@keyframes landGlow {
+  from { filter: drop-shadow(-3px 0 8px rgba(124, 58, 237, 0.45)) drop-shadow(3px 0 8px rgba(16, 185, 129, 0.35)); }
+  to   { filter: drop-shadow(-4px 0 18px rgba(124, 58, 237, 0.85)) drop-shadow(4px 0 18px rgba(16, 185, 129, 0.7)); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-headline em { animation: none; } }
