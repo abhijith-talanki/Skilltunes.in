@@ -870,15 +870,10 @@
   // Static fallback mirrors the real DB defaults (backend/routes/admin_routes.py)
   // — used only if the live endpoint above is unreachable.
   const FALLBACK_PLANS = [
-    { id: 'monthly',    name: 'Monthly',  duration_days: 30,  price_inr: 599,  original_price_inr: 599,  price_usd: 7.99,  original_price_usd: 7.99,  popular: false },
-    { id: 'three_month',name: '3 Months', duration_days: 90,  price_inr: 1499, original_price_inr: 1499, price_usd: 19.99, original_price_usd: 19.99, popular: true  },
-    { id: 'six_month',  name: '6 Months', duration_days: 180, price_inr: 2999, original_price_inr: 2999, price_usd: 35.99, original_price_usd: 35.99, popular: false },
+    { id: 'monthly',    name: 'Monthly',  duration_days: 30,  price_inr: 999,  original_price_inr: 999,  price_usd: 13.99, original_price_usd: 13.99, popular: false },
+    { id: 'three_month',name: '3 Months', duration_days: 90,  price_inr: 1999, original_price_inr: 1999, price_usd: 29.99, original_price_usd: 29.99, popular: true  },
+    { id: 'six_month',  name: '6 Months', duration_days: 180, price_inr: 3499, original_price_inr: 3499, price_usd: 49.99, original_price_usd: 49.99, popular: false },
   ];
-
-  // GST charged on rupee prices (confirmed 18%); change it here if the rate ever changes
-  const GST_RATE = 0.18;
-  function withGst(price) { return Math.round(price * (1 + GST_RATE) * 100) / 100; }
-  function fmtInr(n) { return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   let currentCurrency = 'INR';
   let loadedPlans = null;
@@ -919,7 +914,7 @@
         <div class="pricing-tier">${label}</div>
         ${strike}
         <div class="pricing-price"><sup>${symbol}</sup>${price}<sub>${period}</sub></div>
-        <div class="pricing-tax">${currency === 'INR' ? `+ ${Math.round(GST_RATE * 100)}% GST &middot; <strong>₹${fmtInr(withGst(price))}</strong> total` : 'Local taxes may apply'}</div>
+        <div class="pricing-tax">${currency === 'INR' ? 'incl. GST' : 'Local taxes may apply'}</div>
         <div class="pricing-desc">Full access to one module, billed ${label.toLowerCase()}.</div>
         <ul class="pricing-features">
           <li>Unlimited quizzes, all difficulties</li>
