@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/phone.css?v=20261204">
   <link rel="stylesheet" href="/modulemind/modulemind.css?v=20261204">
   <link rel="stylesheet" href="/glow.css?v=20261207">
+  <link rel="stylesheet" href="/menu.css?v=20261208">
 </head>
 <body>
 
@@ -21,7 +22,7 @@
     <div class="nav-logo-icon">M</div>
     ModuleMind
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="siteMenu">
     <li><a href="#features">Features</a></li>
     <li><a href="#screens">App</a></li>
     <li><a href="#modules">Modules</a></li>
@@ -29,9 +30,7 @@
     <li><a href="#pricing">Pricing</a></li>
   </ul>
   <a href="#cta" class="nav-cta">Get Early Access</a>
-  <div class="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </div>
+  <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- ─── HERO ─────────────────────────────────────────────────────────────── -->
@@ -853,22 +852,6 @@
     update();
   })();
 
-  // ── Mobile menu ──────────────────────────────────────────────────────────
-  function toggleMenu() {
-    const links = document.querySelector('.nav-links');
-    if (links) {
-      links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
-      links.style.flexDirection = 'column';
-      links.style.position = 'absolute';
-      links.style.top = '64px';
-      links.style.left = '0';
-      links.style.right = '0';
-      links.style.background = 'var(--bg)';
-      links.style.padding = '20px';
-      links.style.borderBottom = '1px solid var(--border)';
-      links.style.zIndex = '99';
-    }
-  }
 
   // ── Email sign-up handler ────────────────────────────────────────────────
   function handleSignup(e) {
@@ -975,5 +958,6 @@
 </script>
 <script src="/phone.js?v=20261204" defer></script>
 <script src="/slide.js?v=20261204" defer></script>
+<script src="/menu.js?v=20261207" defer></script>
 </body>
 </html>

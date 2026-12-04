@@ -1,0 +1,44 @@
+/* Mobile menu: one panel under the bar that closes itself (see menu.js) */
+.hamburger {
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+  width: 42px; height: 42px; padding: 0; margin-left: 6px; border: 0; border-radius: 10px;
+  background: transparent; cursor: pointer; flex-shrink: 0; -webkit-tap-highlight-color: transparent;
+}
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--text, #E2E8F0); border-radius: 2px; transition: transform 0.25s ease, opacity 0.2s ease; }
+.hamburger:focus-visible { outline: 2px solid var(--purple-l, #A78BFA); outline-offset: 2px; }
+.menu-open .hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-open .hamburger span:nth-child(2) { opacity: 0; }
+.menu-open .hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 820px) {
+  nav .nav-links { display: none; }
+  nav.menu-open .nav-links {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 99;
+    padding: 8px 5vw 18px; margin: 0; list-style: none;
+    background: #0A0E1A;
+    border-bottom: 1px solid var(--border, #1E2640); box-shadow: 0 24px 40px rgba(0, 0, 0, 0.45);
+    animation: menuIn 0.22s ease;
+  }
+  nav.menu-open .nav-links li { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  nav.menu-open .nav-links li:last-child { border-bottom: 0; }
+  nav.menu-open .nav-links a { display: block; padding: 14px 4px; font-size: 16px; }
+  nav.menu-open .nav-links a::after { display: none; }
+  nav .btn.btn-primary { padding: 9px 12px; font-size: 12.5px; white-space: nowrap; margin-left: auto; }
+  nav .wrap .logo { font-size: 17px; gap: 8px; }
+}
+@keyframes menuIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { nav.menu-open .nav-links { animation: none; } .hamburger span { transition: none; } }
+
+/* Keep the top bar tidy on narrow phones */
+@media (max-width: 640px) {
+  #navbar .nav-logo { font-size: 16px; gap: 8px; }
+  #navbar .nav-logo-icon { width: 30px; height: 30px; font-size: 14px; }
+  #navbar .nav-cta { padding: 8px 12px; font-size: 12.5px; white-space: nowrap; margin-left: auto; }
+  #navbar .hamburger { margin-left: 4px; }
+}
+@media (max-width: 420px) {
+  /* the menu already lists ModuleMind, so the long button steps aside */
+  nav .wrap > .btn.btn-primary { display: none; }
+  nav .wrap > .hamburger { margin-left: auto; }
+}

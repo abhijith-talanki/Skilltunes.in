@@ -10,17 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/site.css?v=20261204">
   <link rel="stylesheet" href="/glow.css?v=20261207">
+  <link rel="stylesheet" href="/menu.css?v=20261208">
 </head>
 <body>
 <nav>
   <div class="wrap">
     <a class="logo" href="/"><div class="logo-icon">S</div>Skilltunes</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="siteMenu">
       <li><a href="/modulemind/">ModuleMind</a></li>
       <li><a href="/about">About</a></li>
       <li><a href="/contact" aria-current="page">Contact</a></li>
     </ul>
     <a class="btn btn-primary" href="/modulemind/">Explore ModuleMind →</a>
+    <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -37,5 +39,6 @@
     <div>Not affiliated with SAP SE. SAP® is a trademark of SAP SE.</div>
   </div>
 </footer>
+<script src="/menu.js?v=20261207" defer></script>
 </body>
 </html>

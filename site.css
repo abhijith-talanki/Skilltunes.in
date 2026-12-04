@@ -96,3 +96,7 @@ footer a:hover { color: var(--white); }
 .nav-links a.active::after, .nav-links a[aria-current]::after { transform: scaleX(1); opacity: 1; }
 .nav-links a:focus-visible { outline: 2px solid var(--purple-l); outline-offset: 4px; border-radius: 4px; }
 @media (prefers-reduced-motion: reduce) { .nav-links a::after { transition: none; } }
+
+/* Hamburger on the company pages (phones and small tablets) */
+.hamburger { display: none; }
+@media (max-width: 820px) { .hamburger { display: flex; } }
