@@ -1193,3 +1193,22 @@ section[id], #hero { scroll-margin-top: 64px; }
 .pricing-perday { font-size: 13px; color: #475569; margin: 2px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .pricing-perday strong { color: #0A0E1A; font-weight: 700; }
 .pricing-save { font-size: 11px; font-weight: 700; color: #047857; background: rgba(16,185,129,0.14); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+
+/* ── Phones: icon/badge and title side by side so the cards are shorter ── */
+@media (max-width: 640px) {
+  .feature-card, .how-card {
+    display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center;
+    padding: 20px 20px 22px;
+  }
+  .feature-card .feature-icon { width: 44px; height: 44px; border-radius: 11px; font-size: 20px; margin: 0; }
+  .feature-card h3, .how-card h3 { margin: 0; font-size: 17px; line-height: 1.3; }
+  .feature-card p, .how-card p { grid-column: 1 / -1; margin-top: 14px; }
+  .feature-card .feature-tcodes { grid-column: 1 / -1; margin-top: 12px; }
+  /* step cards: the number sits in a small badge where the icon would be */
+  .how-card .how-step {
+    margin: 0; width: 44px; height: 44px; border-radius: 11px; background: #F5F3FF;
+    display: flex; align-items: center; justify-content: center; font-size: 0;
+  }
+  .how-card .how-step::after { content: attr(data-n); font-size: 18px; font-weight: 700; color: var(--purple); }
+  .how-card .how-connector { display: none; }
+}
