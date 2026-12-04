@@ -1193,3 +1193,11 @@ section[id], #hero { scroll-margin-top: 64px; }
 .pricing-perday { font-size: 13px; color: #475569; margin: 2px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .pricing-perday strong { color: #0A0E1A; font-weight: 700; }
 .pricing-save { font-size: 11px; font-weight: 700; color: #047857; background: rgba(16,185,129,0.14); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+
+/* Gradient words inside headings (same colours as "Land it.") */
+.grad-text {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--purple-l), var(--green));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
