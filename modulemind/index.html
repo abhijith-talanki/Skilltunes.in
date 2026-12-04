@@ -522,10 +522,10 @@
     <p>No credit card required to begin. Upgrade for unlimited quizzes and full AI Mock Interview access. Subscriptions are per module, and every module is priced the same.</p>
   </div>
   <div class="pricing-toggle reveal" id="currencyToggle">
-    <button data-cur="INR" id="curBtnINR">₹ INR</button>
-    <button data-cur="USD" id="curBtnUSD">$ USD</button>
+    <button data-cur="INR" id="curBtnINR" aria-label="Prices in rupees, for India">₹ India</button>
+    <button data-cur="USD" id="curBtnUSD" aria-label="Prices in US dollars, for everywhere else">$ Everywhere else</button>
   </div>
-  <p class="pricing-trial-note reveal">New accounts get a 10-day free trial of AI Mock Interviews before you subscribe.</p>
+  <p class="pricing-trial-note reveal">New accounts get a 10-day free trial of AI Mock Interviews before you subscribe.<br>On Google Play, your price may appear in your local currency.</p>
   <div class="pricing-grid" id="pricingGrid">
     <div class="pricing-card reveal glow-card">
       <div class="pricing-tier">Free</div>
@@ -914,6 +914,7 @@
         <div class="pricing-tier">${label}</div>
         ${strike}
         <div class="pricing-price"><sup>${symbol}</sup>${price}<sub>${period}</sub></div>
+        <div class="pricing-tax">${currency === 'INR' ? 'incl. GST' : 'Local taxes may apply'}</div>
         <div class="pricing-desc">Full access to one module, billed ${label.toLowerCase()}.</div>
         <ul class="pricing-features">
           <li>Unlimited quizzes, all difficulties</li>
