@@ -914,7 +914,7 @@
         <div class="pricing-tier">${label}</div>
         ${strike}
         <div class="pricing-price"><sup>${symbol}</sup>${price}<sub>${period}</sub></div>
-        <div class="pricing-tax">${currency === 'INR' ? 'incl. GST' : 'Local taxes may apply'}</div>
+        <div class="pricing-tax">${currency === 'INR' ? 'excl. GST' : 'Local taxes may apply'}</div>
         <div class="pricing-desc">Full access to one module, billed ${label.toLowerCase()}.</div>
         <ul class="pricing-features">
           <li>Unlimited quizzes, all difficulties</li>
