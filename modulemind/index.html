@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="/phone.css">
   <link rel="stylesheet" href="/modulemind/modulemind.css">
   <link rel="stylesheet" href="/glow.css">
 </head>
@@ -22,6 +23,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="#features">Features</a></li>
+    <li><a href="#screens">App</a></li>
     <li><a href="#modules">Modules</a></li>
     <li><a href="#interview-spotlight">Interview AI</a></li>
     <li><a href="#pricing">Pricing</a></li>
@@ -59,60 +61,10 @@
   </div>
 
   <div class="hero-right">
-    <div class="widget-wrap">
-      <div class="widget-topbar">
-        <div class="widget-dots">
-          <i class="dot-red"></i>
-          <i class="dot-yellow"></i>
-          <i class="dot-green"></i>
-        </div>
-        <span class="widget-title">AI Mock Interview</span>
-        <span class="widget-module" id="wModule">FICO</span>
-        <span class="widget-badge" id="wLive">● DEMO</span>
-      </div>
-      <div class="widget-body">
-        <!-- Status -->
-        <div class="w-status" id="wStatus" style="color: var(--purple-l); border-color: rgba(167,139,250,0.4);">
-          <div class="w-status-dot" id="wStatusDot" style="background: var(--purple-l);"></div>
-          <span id="wStatusText">Interviewer speaking...</span>
-        </div>
-
-        <!-- Orb + waves -->
-        <div class="w-orb-wrap">
-          <div class="w-orb" id="wOrb">🔊</div>
-          <div class="w-waves" id="wWaves" style="display:none;">
-            <div class="w-wave"></div>
-            <div class="w-wave"></div>
-            <div class="w-wave"></div>
-            <div class="w-wave"></div>
-            <div class="w-wave"></div>
-          </div>
-        </div>
-
-        <!-- Question -->
-        <div class="w-question">
-          <div class="w-question-label">INTERVIEWER</div>
-          <div class="w-question-text" id="wQuestion"></div>
-        </div>
-
-        <!-- Transcript (hidden initially) -->
-        <div class="w-transcript" id="wTranscript">
-          <div class="w-transcript-label">YOUR ANSWER</div>
-          <div class="w-transcript-text" id="wTranscriptText"></div>
-        </div>
-
-        <!-- Timer -->
-        <div class="w-timer-wrap" id="wTimerWrap" style="display:none;">
-          <div class="w-timer-label">
-            <span>Recording</span>
-            <span id="wTimerSec">0s / 10s min</span>
-          </div>
-          <div class="w-timer-bar">
-            <div class="w-timer-fill" id="wTimerFill"></div>
-          </div>
-        </div>
-        <p class="widget-note">Sample questions for illustration. Only FICO is live in the app today.</p>
-      </div>
+    <div class="phone-stack" role="group" aria-label="Screens from the ModuleMind app">
+      <figure class="phone phone-side phone-left"><img src="/modulemind/assets/screens/home.webp" width="348" height="756" alt="ModuleMind home screen: weekly quiz count, all-time average, perfect scores and the learning roadmap at 44 percent in Bank Accounting" decoding="async"></figure>
+      <figure class="phone phone-main"><img src="/modulemind/assets/screens/mock-interview.webp" width="348" height="756" alt="Mock Interview screen with a score trend, topic coverage chart and a Start mock interview button" decoding="async" fetchpriority="high"></figure>
+      <figure class="phone phone-side phone-right"><img src="/modulemind/assets/screens/quiz-question.webp" width="348" height="756" alt="A multiple choice quiz question about fiscal year variants in SAP FI, with four answer options" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -231,6 +183,79 @@
         <span class="tcode">Controlling</span>
         <span class="tcode">Reporting</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── APP SCREENS ───────────────────────────────────────────────────────── -->
+<section id="screens" class="section">
+  <div class="section-header reveal">
+    <div class="section-label">The app</div>
+    <h2>See ModuleMind on your phone</h2>
+    <p>Real screens from the Android app. Practise, get interviewed and track what you know.</p>
+  </div>
+  <div class="screens-wrap">
+    <div class="screens-track" id="screensTrack" tabindex="0" role="region" aria-label="App screens. Scroll sideways to see more.">
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/home.webp" width="348" height="756" alt="ModuleMind home screen: weekly quiz count, all-time average, perfect scores and the learning roadmap at 44 percent in Bank Accounting" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Your dashboard</h3><p>Quizzes this week, your all-time average and your learning roadmap, all on one screen.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/quick-actions.webp" width="348" height="756" alt="ModuleMind quick actions: start a practice quiz, technical prep, support prep, bookmarks, practice list and AI interview practice" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Quick actions</h3><p>Start a practice quiz, open technical or support prep, or jump back to bookmarks and your practice list.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/quiz-modes.webp" width="348" height="756" alt="Choose Quiz Mode screen showing Practice Mode and Consultant Mode with their question pools and scores" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Practice or Consultant</h3><p>Learn at your own pace, or run a real interview simulation with a balanced draw of questions.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/level-and-topic.webp" width="348" height="756" alt="Start quiz sheet where you choose Basic, Intermediate or Expert and then a topic, with the number of questions for each" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Pick a level and topic</h3><p>Choose Basic, Intermediate or Expert, then all topics or one topic, with question counts shown.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/customise-quiz.webp" width="348" height="756" alt="Customise quiz screen with question types MCQ, True or False, Sequence and Fill in the blank, and a choice of 10 to 50 questions" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Customise your quiz</h3><p>Mix question types or pick one, and set anywhere from 10 to 50 questions.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/quiz-question.webp" width="348" height="756" alt="A multiple choice quiz question about fiscal year variants in SAP FI, with four answer options" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Answer the question</h3><p>Multiple choice, true or false, sequence and fill in the blank.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/library.webp" width="348" height="756" alt="Question library for the Enterprise Structure topic with Basic, Intermediate and Advanced filters" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Question library</h3><p>Browse technical questions by topic and level, with bookmarks and search.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/model-answer.webp" width="348" height="756" alt="An expanded library question with a model answer written in Situation, Task, Action format" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Model answers</h3><p>Open any question for a model answer in Situation, Task, Action format.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/practice-aloud.webp" width="348" height="756" alt="Technical practice screen with Record, Play and Analyze, and a View Model Answer button" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Practise out loud</h3><p>Record your answer, play it back, then compare it with the model answer.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/follow-up-question.webp" width="348" height="756" alt="A follow-up question that builds on the previous answer during technical practice" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Real follow-ups</h3><p>Follow-up questions build on your earlier answer, like a real interviewer.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/mock-interview.webp" width="348" height="756" alt="Mock Interview screen with a score trend, topic coverage chart and a Start mock interview button" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Mock interviews</h3><p>Spoken SAP FICO interviews, scored with feedback, with your score trend and topic coverage.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/insights.webp" width="348" height="756" alt="Your insights screen with strongest and focus topics, a topic mastery radar and a quiz scoreboard" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Your insights</h3><p>See your strongest and weakest topics, topic mastery and a scoreboard by quiz mode.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/quiz-history.webp" width="348" height="756" alt="Quiz History screen listing recent practice and consultant quizzes with scores and times" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Quiz history</h3><p>Every quiz with its mode, score and time.</p></figcaption>
+      </figure>
+      <figure class="screen-item">
+        <div class="phone"><img src="/modulemind/assets/screens/profile.webp" width="348" height="756" alt="Profile screen with progress totals for quizzes taken, average score, practice and consultant quizzes and AI interviews" decoding="async" loading="lazy"></div>
+        <figcaption><h3>Your progress</h3><p>Quizzes taken, average score, practice and consultant totals and AI interviews.</p></figcaption>
+      </figure>
+    </div>
+    <div class="screens-controls">
+      <button type="button" class="screens-btn" id="screensPrev" aria-label="Previous screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button type="button" class="screens-btn" id="screensNext" aria-label="Next screens"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -796,6 +821,38 @@
     }, { threshold: [0, 0.4] }).observe(document.getElementById('stats'));
   })();
 
+
+  // ── App screens gallery: arrows, keyboard and end states ─────────────────
+  (function () {
+    var track = document.getElementById('screensTrack');
+    if (!track) return;
+    var prev = document.getElementById('screensPrev');
+    var next = document.getElementById('screensNext');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function stepSize() {
+      var item = track.querySelector('.screen-item');
+      return (item ? item.getBoundingClientRect().width : 232) + 28;
+    }
+    function go(dir) { track.scrollBy({ left: dir * stepSize() * 2, behavior: reduce ? 'auto' : 'smooth' }); }
+    function update() {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+    }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
   // ── Mobile menu ──────────────────────────────────────────────────────────
   function toggleMenu() {
     const links = document.querySelector('.nav-links');
@@ -915,203 +972,6 @@
     renderPricingCards(loadedPlans, currentCurrency);
   }
   loadPricing();
-
-  // ── Interview widget animation (illustrative demo, not a live connection) ─
-  // Sample content for illustration only. Modules other than FICO are not live yet.
-  const MODULE_STYLE = {
-    FICO: { color: '#7C3AED', live: true  },
-    MM:   { color: '#DB2777', live: false },
-    SD:   { color: '#2563EB', live: false },
-    PM:   { color: '#D97706', live: false },
-    ABAP: { color: '#059669', live: false },
-  };
-
-  const DEMO = [
-    { module: 'FICO',
-      q: "Tell me about your SAP experience... and which area of FI do you find most challenging?",
-      a: "So I've been working mainly with the FI module, particularly General Ledger and Accounts Payable. I find Asset Accounting the most challenging because of the parallel ledger configuration..." },
-    { module: 'MM',
-      q: "Walk me through the procure-to-pay cycle in SAP MM... from purchase requisition all the way to invoice verification.",
-      a: "It starts with a purchase requisition that becomes a purchase order in ME21N. The goods receipt in MIGO updates stock and posts to the GR/IR account, and then invoice verification in MIRO clears GR/IR against the vendor liability..." },
-    { module: 'SD',
-      q: "How does pricing work in SAP SD... and what is the condition technique?",
-      a: "Pricing is driven by a pricing procedure, which is a list of condition types such as PR00 for the base price. Each condition type uses an access sequence to find a valid condition record, which you maintain in VK11..." },
-    { module: 'PM',
-      q: "What is the difference between a maintenance notification and a maintenance order?",
-      a: "A notification, created in IW21, records a problem or a request. The order, created in IW31, plans and executes the actual work with operations, components and costs, and those costs are settled to a cost center when the order is complete..." },
-    { module: 'ABAP',
-      q: "What are the three types of internal tables in ABAP... and when would you use each one?",
-      a: "Standard, sorted and hashed. Standard tables suit sequential processing, sorted tables give you binary search on the key, and hashed tables give constant-time lookups by a unique key, which is best for large lookup data..." },
-    { module: 'FICO',
-      q: "Got it... so when we talk about the posting period variant... what exactly controls which periods are open for posting in SAP?",
-      a: "The posting period variant is assigned to the company code, and it controls which fiscal year periods are open for posting. You configure it in transaction OB52 where you define the periods..." },
-    { module: 'MM',
-      q: "What is the GR/IR clearing account used for... and how do you deal with open items at period end?",
-      a: "GR/IR is a temporary account that is credited at goods receipt and debited at invoice receipt. At period end I analyse the balance with MB5S and then clear and write off the remaining differences using MR11..." },
-    { module: 'SD',
-      q: "How does a billing document post to Financial Accounting?",
-      a: "When you release billing in VF01, the system creates an accounting document. Revenue accounts come from account determination in VKOA, and the receivable is posted to the customer account..." },
-    { module: 'PM',
-      q: "How would you set up preventive maintenance in SAP PM?",
-      a: "I create a maintenance plan with a strategy and maintenance items, then schedule it. When the call date is reached, the system generates maintenance orders automatically, so the work is planned before anything breaks..." },
-    { module: 'ABAP',
-      q: "How do you enhance standard SAP behaviour without modifying core code?",
-      a: "I prefer BAdIs and enhancement points because they are upgrade safe. User exits are the older approach, and an actual modification of standard code is a last resort because it needs adjustment after every upgrade..." },
-  ];
-
-  const wStatus    = document.getElementById('wStatus');
-  const wStatusDot = document.getElementById('wStatusDot');
-  const wStatusTxt = document.getElementById('wStatusText');
-  const wOrb       = document.getElementById('wOrb');
-  const wWaves     = document.getElementById('wWaves');
-  const wQuestion  = document.getElementById('wQuestion');
-  const wTranscript  = document.getElementById('wTranscript');
-  const wTransTxt    = document.getElementById('wTranscriptText');
-  const wTimerWrap   = document.getElementById('wTimerWrap');
-  const wTimerFill   = document.getElementById('wTimerFill');
-  const wTimerSec    = document.getElementById('wTimerSec');
-  const wModule      = document.getElementById('wModule');
-
-  let qIdx = 0;
-  let timerVal = 0;
-  let timerInterval = null;
-
-  function setStatus(label, color) {
-    wStatusTxt.textContent = label;
-    wStatus.style.color = color;
-    wStatus.style.borderColor = color + '55';
-    wStatusDot.style.background = color;
-  }
-
-  function typeText(el, text, speed = 28) {
-    return new Promise(resolve => {
-      el.textContent = '';
-      let i = 0;
-      const t = setInterval(() => {
-        el.textContent += text[i++];
-        if (i >= text.length) { clearInterval(t); resolve(); }
-      }, speed);
-    });
-  }
-
-  async function runWidget() {
-    const item = DEMO[qIdx % DEMO.length];
-    const q = item.q;
-    const tr = item.a;
-    const ms = MODULE_STYLE[item.module];
-    wModule.textContent = ms.live ? item.module : item.module + ' · COMING SOON';
-    wModule.style.color = ms.color;
-    wModule.style.borderColor = ms.color + '55';
-    wModule.style.background = ms.color + '14';
-
-    // ── Phase 1: Speaking ───────────────────────────────────────────
-    wTranscript.style.display = 'block';
-    wTransTxt.textContent = '';
-    wTimerWrap.style.display = 'block';
-    wTimerWrap.style.opacity = '0.45';
-    wTimerFill.style.width = '0%';
-    wTimerSec.textContent = '0s / 10s min';
-    wWaves.style.display = 'none';
-    wOrb.style.display = 'flex';
-    wOrb.textContent = '🔊';
-    wOrb.style.borderColor = 'var(--purple)';
-    wOrb.style.boxShadow = '0 0 24px var(--purple-glow)';
-    setStatus('Interviewer speaking...', 'var(--purple-l)');
-
-    await typeText(wQuestion, q, 22);
-    await sleep(900);
-
-    // ── Phase 2: Listening ──────────────────────────────────────────
-    wOrb.textContent = '🎙';
-    wOrb.style.borderColor = 'var(--green)';
-    wOrb.style.boxShadow = '0 0 24px rgba(16,185,129,0.3)';
-    wOrb.style.display = 'none';
-    wWaves.style.display = 'flex';
-    wTranscript.style.display = 'block';
-    wTransTxt.textContent = '';
-    wTimerWrap.style.display = 'block';
-    wTimerWrap.style.opacity = '1';
-    setStatus('Listening — answer now', 'var(--green)');
-
-    timerVal = 0;
-    wTimerFill.style.width = '0%';
-    timerInterval = setInterval(() => {
-      timerVal += 0.15;
-      const pct = Math.min((timerVal / 13) * 100, 100);
-      wTimerFill.style.width = pct + '%';
-      wTimerSec.textContent = `${timerVal.toFixed(0)}s / 10s min`;
-    }, 150);
-
-    await typeText(wTransTxt, tr, 14);
-    await sleep(1000);
-    clearInterval(timerInterval);
-
-    // ── Phase 3: Processing ─────────────────────────────────────────
-    wWaves.style.display = 'none';
-    wOrb.style.display = 'flex';
-    wOrb.textContent = '⏳';
-    wOrb.style.borderColor = 'var(--amber)';
-    wOrb.style.boxShadow = '0 0 24px rgba(245,158,11,0.2)';
-    setStatus('Scoring your answer...', 'var(--amber)');
-    await sleep(1600);
-
-    qIdx++;
-    await runWidget();
-  }
-
-  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-  // ── Keep the demo a fixed height so the page below never jumps ──────────
-  // The demo grows and shrinks as it types. We measure the tallest state of every
-  // sample question once, then reserve that height for the whole animation.
-  function lockWidgetHeight() {
-    var wrap = document.querySelector('#hero .widget-wrap');
-    if (!wrap) return;
-    wrap.style.minHeight = '';
-    var width = wrap.getBoundingClientRect().width;
-    var host = document.createElement('div');
-    host.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;width:' + width + 'px;';
-    var clone = wrap.cloneNode(true);
-    clone.style.minHeight = '';
-    [].slice.call(clone.querySelectorAll('[id]')).forEach(function (n) { n.removeAttribute('id'); });
-    host.appendChild(clone);
-    document.body.appendChild(host);
-    var q = clone.querySelector('.w-question-text');
-    var tr = clone.querySelector('.w-transcript');
-    var trText = clone.querySelector('.w-transcript-text');
-    var timer = clone.querySelector('.w-timer-wrap');
-    var chip = clone.querySelector('.widget-module');
-    tr.style.display = 'block';
-    timer.style.display = 'block';
-    var max = 0;
-    DEMO.forEach(function (d) {
-      q.textContent = d.q;
-      trText.textContent = d.a;
-      chip.textContent = MODULE_STYLE[d.module].live ? d.module : d.module + ' · COMING SOON';
-      max = Math.max(max, clone.getBoundingClientRect().height);
-    });
-    document.body.removeChild(host);
-    wrap.style.minHeight = Math.ceil(max) + 'px';
-  }
-  var lockTimer = null;
-  window.addEventListener('resize', function () {
-    clearTimeout(lockTimer);
-    lockTimer = setTimeout(lockWidgetHeight, 150);
-  });
-  lockWidgetHeight();
-  window.addEventListener('load', lockWidgetHeight);
-  if (document.fonts) {
-    // measure again whenever web fonts finish loading, because they change how text wraps
-    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', lockWidgetHeight);
-    if (document.fonts.load) {
-      ['400 13px "Space Grotesk"', '500 13px "Space Grotesk"', '600 13px "Space Grotesk"', '600 12px Poppins']
-        .forEach(function (f) { document.fonts.load(f).then(lockWidgetHeight, function () {}); });
-    }
-    if (document.fonts.ready) document.fonts.ready.then(lockWidgetHeight);
-  }
-
-  // Start widget on load
-  runWidget();
 </script>
 </body>
 </html>
