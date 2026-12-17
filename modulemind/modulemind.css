@@ -1277,3 +1277,12 @@ footer .nav-logo-img { width: 30px; height: 30px; }
   font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
   padding: 4px 11px; border-radius: 20px; text-transform: uppercase;
 }
+
+/* ── Module list: every card header is the same fixed height ── */
+.mod-acc summary { box-sizing: border-box; height: 80px; align-items: center; }
+@media (max-width: 640px) {
+  .mod-acc summary { height: 100px; align-items: center; }
+  .acc-main { justify-content: center; }
+  .acc-side { align-self: stretch; justify-content: center; }
+}
+@media (max-width: 380px) { .mod-acc summary { height: 128px; } }
