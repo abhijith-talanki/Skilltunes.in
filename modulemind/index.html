@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/phone.css?v=20261204">
-  <link rel="stylesheet" href="/modulemind/modulemind.css?v=20261218">
+  <link rel="stylesheet" href="/modulemind/modulemind.css?v=20261219">
   <link rel="stylesheet" href="/glow.css?v=20261209">
   <link rel="stylesheet" href="/menu.css?v=20261208">
 </head>
@@ -913,9 +913,9 @@
   // Static fallback mirrors the real DB defaults (backend/routes/admin_routes.py)
   // — used only if the live endpoint above is unreachable.
   const FALLBACK_PLANS = [
-    { id: 'monthly',    name: 'Monthly',  duration_days: 30,  price_inr: 999,  original_price_inr: 999,  price_usd: 13.99, original_price_usd: 13.99, popular: false },
-    { id: 'three_month',name: '3 Months', duration_days: 90,  price_inr: 1999, original_price_inr: 1999, price_usd: 29.99, original_price_usd: 29.99, popular: true  },
-    { id: 'six_month',  name: '6 Months', duration_days: 180, price_inr: 3499, original_price_inr: 3499, price_usd: 49.99, original_price_usd: 49.99, popular: false },
+    { id: 'monthly',    name: 'Monthly',  duration_days: 30,  price_inr: 999,  original_price_inr: 1799,  price_usd: 19.99, original_price_usd: 24.99, popular: false },
+    { id: 'three_month',name: '3 Months', duration_days: 90,  price_inr: 1999, original_price_inr: 5397, price_usd: 49.99, original_price_usd: 74.99, popular: true  },
+    { id: 'six_month',  name: '6 Months', duration_days: 180, price_inr: 2999, original_price_inr: 10794, price_usd: 59.99, original_price_usd: 149.99, popular: false },
   ];
 
   let currentCurrency = 'INR';
@@ -936,7 +936,8 @@
     const symbol = currency === 'INR' ? '₹' : '$';
     const label = DURATION_LABELS[plan.duration_days] || plan.name;
     const period = plan.duration_days <= 7 ? '/wk' : plan.duration_days <= 31 ? '/mo' : plan.duration_days <= 92 ? '/3mo' : plan.duration_days <= 183 ? '/6mo' : '/yr';
-    return { price, original, symbol, label, period };
+    const fmt = (v) => v == null ? v : v.toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 });
+    return { price, original, symbol, label, period, priceText: fmt(price), originalText: fmt(original) };
   }
 
   function renderPricingCards(plans, currency) {
@@ -952,7 +953,7 @@
     const fmtPerDay = (v) => (currency === 'INR' ? '₹' : '$') + v.toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     plans.forEach(plan => {
-      const { price, original, symbol, label, period } = fmtPrice(plan, currency);
+      const { price, original, symbol, label, period, priceText, originalText } = fmtPrice(plan, currency);
       const perDay = perDayOf(plan);
       const savePct = basePerDay > 0 ? Math.round((1 - perDay / basePerDay) * 100) : 0;
       const perDayHtml = perDay > 0
@@ -961,12 +962,12 @@
       card.className = 'pricing-card glow-card reveal visible' + (plan.popular ? ' featured' : '');
       card.setAttribute('data-plan', plan.id);
       const strike = original && original > price
-        ? `<div class="pricing-strike">${symbol}${original}</div>` : '';
+        ? `<div class="pricing-strike">${symbol}${originalText}</div>` : '';
       card.innerHTML = `
         ${plan.popular ? '<div class="pricing-badge">Most Popular</div>' : ''}
         <div class="pricing-tier">${label}</div>
         ${strike}
-        <div class="pricing-price"><sup>${symbol}</sup>${price}<sub>${period}</sub></div>
+        <div class="pricing-price"><sup>${symbol}</sup>${priceText}<sub>${period}</sub></div>
         ${perDayHtml}
         <div class="pricing-tax">${currency === 'INR' ? 'incl. GST' : 'Local taxes may apply'}</div>
         <div class="pricing-desc">Full access to one module, billed ${label.toLowerCase()}.</div>
