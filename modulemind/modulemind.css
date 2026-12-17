@@ -375,7 +375,7 @@ nav.scrolled {
 .pill-fico { color: #A78BFA; border-color: rgba(167,139,250,0.5); background: rgba(167,139,250,0.1); animation-delay: 0s; }
 .pill-mm   { color: #F472B6; border-color: rgba(244,114,182,0.35); background: rgba(244,114,182,0.06); }
 .pill-sd   { color: #60A5FA; border-color: rgba(96,165,250,0.35);  background: rgba(96,165,250,0.06); }
-.pill-pm   { color: #FBBF24; border-color: rgba(251,191,36,0.35);  background: rgba(251,191,36,0.06); }
+.pill-eam   { color: #FBBF24; border-color: rgba(251,191,36,0.35);  background: rgba(251,191,36,0.06); }
 .pill-abap { color: #34D399; border-color: rgba(52,211,153,0.35);  background: rgba(52,211,153,0.06); }
 .pill-more { color: #94A3B8; border-color: rgba(148,163,184,0.35); background: rgba(148,163,184,0.06); }
 .modules-grid {
@@ -834,7 +834,7 @@ footer {
 .module-pill.pill-fico { --c: #A78BFA; }
 .module-pill.pill-mm   { --c: #F472B6; }
 .module-pill.pill-sd   { --c: #60A5FA; }
-.module-pill.pill-pm   { --c: #FBBF24; }
+.module-pill.pill-eam   { --c: #FBBF24; }
 .module-pill.pill-abap { --c: #34D399; }
 .module-pill.pill-more { --c: #94A3B8; }
 .module-pill, .module-pill.soon {
