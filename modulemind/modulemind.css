@@ -1261,3 +1261,11 @@ footer .nav-logo-img { width: 30px; height: 30px; }
 }
 .tag-pill.tag-live::before { background: #34D399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22); }
 @media (max-width: 640px) { .tag-pill { font-size: 14px; padding: 8px 16px; } }
+
+/* ── Logo mark: large, transparent, no box or glow behind it ── */
+.brand-mark {
+  width: 260px; height: 260px; margin: 0 auto 18px;
+  border-radius: 0; box-shadow: none; background: none;
+  object-fit: contain;
+}
+@media (max-width: 640px) { .brand-mark { width: 240px; height: 240px; margin-bottom: 14px; border-radius: 0; } }
