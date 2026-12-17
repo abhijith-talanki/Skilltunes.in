@@ -4,13 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ModuleMind — AI-Powered SAP Interview &amp; Certification Prep</title>
-  <meta name="description" content="ModuleMind is an AI-powered SAP learning app: mock interviews that talk back, adaptive quizzes and guided roadmaps for SAP modules. FICO is live; MM, SD, PM, ABAP and more are coming.">
+  <meta name="description" content="ModuleMind is an AI-powered SAP learning app: mock interviews that talk back, adaptive quizzes and guided roadmaps for SAP modules. FICO is live; MM, SD, PM, ABAP, BTP and more are coming.">
   <link rel="canonical" href="https://skilltunes.in/modulemind/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ModuleMind">
+  <meta property="og:title" content="ModuleMind — AI-Powered SAP Interview &amp; Certification Prep">
+  <meta property="og:description" content="ModuleMind is an AI-powered SAP learning app: mock interviews that talk back, adaptive quizzes and guided roadmaps for SAP modules. FICO is live; MM, SD, PM, ABAP, BTP and more are coming.">
+  <meta property="og:url" content="https://skilltunes.in/modulemind/">
+  <meta property="og:image" content="https://skilltunes.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://skilltunes.in/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/phone.css?v=20261204">
-  <link rel="stylesheet" href="/modulemind/modulemind.css?v=20261214">
+  <link rel="stylesheet" href="/modulemind/modulemind.css?v=20261215">
   <link rel="stylesheet" href="/glow.css?v=20261209">
   <link rel="stylesheet" href="/menu.css?v=20261208">
 </head>
@@ -19,7 +32,7 @@
 <!-- ─── NAV ──────────────────────────────────────────────────────────────── -->
 <nav id="navbar">
   <a class="nav-logo" href="/" style="text-decoration:none;color:inherit;">
-    <div class="nav-logo-icon">M</div>
+    <img class="nav-logo-img" src="/modulemind/assets/logo/logo-96.webp" width="36" height="36" alt="">
     ModuleMind
   </a>
   <ul class="nav-links" id="siteMenu">
@@ -50,7 +63,7 @@
     <p class="hero-sub" style="margin-bottom:32px;">
       AI-powered mock interviews, adaptive quizzes, and guided learning roadmaps for SAP
       modules — built to get you genuinely interview-ready, not just quiz-good. FICO is live today;
-      MM, SD, PM, ABAP and more are on the way.
+      MM, SD, PM, ABAP, BTP and more are on the way.
     </p>
     <div class="hero-actions">
       <a href="#cta" class="btn-primary">Get Early Access →</a>
@@ -77,6 +90,7 @@
       <button class="stats-tab" type="button" role="tab" id="tab-sd" aria-controls="panel-sd" aria-selected="false" tabindex="-1">SD</button>
       <button class="stats-tab" type="button" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1">PM</button>
       <button class="stats-tab" type="button" role="tab" id="tab-abap" aria-controls="panel-abap" aria-selected="false" tabindex="-1">ABAP</button>
+      <button class="stats-tab" type="button" role="tab" id="tab-btp" aria-controls="panel-btp" aria-selected="false" tabindex="-1">BTP</button>
     </div>
     <div class="stats-panel" role="tabpanel" id="panel-fico" aria-labelledby="tab-fico">
       <div class="stats-panel-head"><span class="stats-chip live">Live today</span><span class="stats-panel-title">FICO — Financial Accounting &amp; Controlling</span></div>
@@ -138,6 +152,13 @@
       <div class="stats-soon-card">
         <div class="stats-soon-title">Code, extend, debug</div>
         <p>Development is being built. Question counts, topics and quiz modes will appear here when ABAP goes live.</p>
+      </div>
+    </div>
+    <div class="stats-panel" role="tabpanel" id="panel-btp" aria-labelledby="tab-btp" hidden>
+      <div class="stats-panel-head"><span class="stats-chip soon">Stats at launch</span><span class="stats-panel-title">BTP — Business Technology Platform</span></div>
+      <div class="stats-soon-card">
+        <div class="stats-soon-title">Extend, integrate, analyse</div>
+        <p>Business Technology Platform is being built. Question counts, topics and quiz modes will appear here when BTP goes live.</p>
       </div>
     </div>
   </div>
@@ -262,24 +283,27 @@
 <!-- ─── MODULES / COVERAGE ────────────────────────────────────────────────── -->
 <section id="modules" class="section">
   <div class="section-header reveal">
+    <img class="brand-mark" src="/modulemind/assets/logo/logo-512.webp" width="148" height="148" alt="ModuleMind logo: an ERP hub connected to FICO, BTP, MM, SD and ABAP" loading="lazy" decoding="async">
     <div class="section-label">Modules</div>
     <h2>One AI mind. Every SAP module.</h2>
-    <p>ModuleMind covers SAP modules in one app and one account. FICO is live today, and MM, SD, PM and ABAP are being added one by one.</p>
+    <p>ModuleMind covers SAP modules in one app and one account. FICO is live today, and MM, SD, PM, ABAP and BTP are being added one by one.</p>
   </div>
 
   <div class="constellation-wrap reveal">
     <div class="orbit"></div>
     <svg class="module-net" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
       <path class="link" d="M180,180 L180,40"/>
-      <path class="link" d="M180,180 L313,137"/>
-      <path class="link" d="M180,180 L262,293"/>
-      <path class="link" d="M180,180 L98,293"/>
-      <path class="link" d="M180,180 L47,137"/>
+      <path class="link" d="M180,180 L301,110"/>
+      <path class="link" d="M180,180 L301,250"/>
+      <path class="link" d="M180,180 L180,320"/>
+      <path class="link" d="M180,180 L59,250"/>
+      <path class="link" d="M180,180 L59,110"/>
       <circle class="pulse" r="3" fill="#A78BFA" opacity="0"><animateMotion dur="5s" begin="0.0s" repeatCount="indefinite" path="M180,180 L180,40"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="0.0s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#F472B6" opacity="0"><animateMotion dur="5s" begin="1.0s" repeatCount="indefinite" path="M180,180 L313,137"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="1.0s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#60A5FA" opacity="0"><animateMotion dur="5s" begin="2.0s" repeatCount="indefinite" path="M180,180 L262,293"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="2.0s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#FBBF24" opacity="0"><animateMotion dur="5s" begin="3.0s" repeatCount="indefinite" path="M180,180 L98,293"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="3.0s" repeatCount="indefinite"/></circle>
-      <circle class="pulse" r="3" fill="#34D399" opacity="0"><animateMotion dur="5s" begin="4.0s" repeatCount="indefinite" path="M180,180 L47,137"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="4.0s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#F472B6" opacity="0"><animateMotion dur="5s" begin="0.8s" repeatCount="indefinite" path="M180,180 L301,110"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="0.8s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#60A5FA" opacity="0"><animateMotion dur="5s" begin="1.6s" repeatCount="indefinite" path="M180,180 L301,250"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="1.6s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#FBBF24" opacity="0"><animateMotion dur="5s" begin="2.4s" repeatCount="indefinite" path="M180,180 L180,320"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="2.4s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#34D399" opacity="0"><animateMotion dur="5s" begin="3.2s" repeatCount="indefinite" path="M180,180 L59,250"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="3.2s" repeatCount="indefinite"/></circle>
+      <circle class="pulse" r="3" fill="#22D3EE" opacity="0"><animateMotion dur="5s" begin="4.0s" repeatCount="indefinite" path="M180,180 L59,110"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.12;0.85;1" dur="5s" begin="4.0s" repeatCount="indefinite"/></circle>
     </svg>
     <div class="module-node node-1" tabindex="0" aria-label="FICO: live today">
       <span class="module-pill pill-fico">FICO</span>
@@ -300,6 +324,10 @@
     <div class="module-node node-5" tabindex="0" aria-label="ABAP — Development: coming soon">
       <span class="module-pill pill-abap">ABAP</span>
       <div class="module-tip"><div class="module-tip-inner"><div class="module-tip-status soon">Coming soon</div><div class="module-tip-name">ABAP — Development</div><div class="module-tip-text">Data dictionary, internal tables, reports and enhancements.</div></div></div>
+    </div>
+    <div class="module-node node-6" tabindex="0" aria-label="BTP — Business Technology Platform: coming soon">
+      <span class="module-pill pill-btp">BTP</span>
+      <div class="module-tip"><div class="module-tip-inner"><div class="module-tip-status soon">Coming soon</div><div class="module-tip-name">BTP — Business Technology Platform</div><div class="module-tip-text">Integration, extensions, APIs and data on SAP's cloud platform.</div></div></div>
     </div>
     <div class="erp-hub">
       <span class="erp-hub-text">Module<span>Mind</span></span>
@@ -383,6 +411,20 @@
       <div class="acc-body">
         <p class="acc-desc">Data dictionary, internal tables, reports and ALV, enhancements and BAdIs — the technical questions developers get asked.</p>
         <div class="acc-groups"><div class="acc-group"><h5>Language fundamentals</h5><div class="module-card-topics"><span class="topic-tag">Data Types &amp; Declarations</span><span class="topic-tag">Internal Tables</span><span class="topic-tag">Control Structures</span><span class="topic-tag">Modularization</span><span class="topic-tag">ABAP Objects</span></div></div><div class="acc-group"><h5>ABAP Dictionary</h5><div class="module-card-topics"><span class="topic-tag">Tables &amp; Structures</span><span class="topic-tag">Domains &amp; Data Elements</span><span class="topic-tag">Views &amp; Search Helps</span><span class="topic-tag">Lock Objects</span></div></div><div class="acc-group"><h5>Open SQL &amp; performance</h5><div class="module-card-topics"><span class="topic-tag">Open SQL</span><span class="topic-tag">Joins &amp; FOR ALL ENTRIES</span><span class="topic-tag">SQL Trace &amp; Tuning</span><span class="topic-tag">CDS Views</span></div></div><div class="acc-group"><h5>Reports &amp; screens</h5><div class="module-card-topics"><span class="topic-tag">Classical &amp; Interactive Reports</span><span class="topic-tag">Selection Screens</span><span class="topic-tag">ALV Reporting</span><span class="topic-tag">Dialog Programming</span><span class="topic-tag">Forms</span></div></div><div class="acc-group"><h5>Enhancements</h5><div class="module-card-topics"><span class="topic-tag">User Exits</span><span class="topic-tag">BAdIs</span><span class="topic-tag">Enhancement Points</span><span class="topic-tag">Modifications</span></div></div><div class="acc-group"><h5>Integration &amp; debugging</h5><div class="module-card-topics"><span class="topic-tag">BAPIs &amp; RFC</span><span class="topic-tag">IDocs</span><span class="topic-tag">OData Services</span><span class="topic-tag">Debugger</span><span class="topic-tag">ABAP Unit</span></div></div></div>
+        <p class="acc-note">Planned coverage. Content for this module is being built.</p>
+      </div>
+    </details>
+    <details class="mod-acc reveal" name="modules">
+      <summary>
+        <span class="acc-main">
+          <span class="module-card-code" style="color:#22D3EE;">BTP — Business Technology Platform</span>
+          <span class="acc-tag">Extend, integrate, analyse</span>
+        </span>
+        <span class="acc-side"><span class="soon-badge">Coming soon</span><span class="acc-chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="acc-body">
+        <p class="acc-desc">Integration, extensions, APIs and data on SAP's cloud platform.</p>
+        <div class="acc-groups"><div class="acc-group"><h5>Platform basics</h5><div class="module-card-topics"><span class="topic-tag">Global Account &amp; Subaccounts</span><span class="topic-tag">Cloud Foundry &amp; Kyma Runtimes</span><span class="topic-tag">Entitlements &amp; Quotas</span><span class="topic-tag">Connectivity &amp; Destinations</span></div></div><div class="acc-group"><h5>Integration</h5><div class="module-card-topics"><span class="topic-tag">SAP Integration Suite</span><span class="topic-tag">Cloud Integration iFlows</span><span class="topic-tag">API Management</span><span class="topic-tag">Event Mesh</span></div></div><div class="acc-group"><h5>Extensibility</h5><div class="module-card-topics"><span class="topic-tag">Side-by-Side Extensions</span><span class="topic-tag">In-App Extensibility</span><span class="topic-tag">CAP &amp; Fiori</span><span class="topic-tag">Process Automation</span></div></div><div class="acc-group"><h5>Data &amp; analytics</h5><div class="module-card-topics"><span class="topic-tag">SAP Datasphere</span><span class="topic-tag">SAP Analytics Cloud</span><span class="topic-tag">SAP HANA Cloud</span></div></div><div class="acc-group"><h5>Security</h5><div class="module-card-topics"><span class="topic-tag">Identity Authentication</span><span class="topic-tag">Authorizations &amp; Roles</span><span class="topic-tag">Trust Configuration</span></div></div></div>
         <p class="acc-note">Planned coverage. Content for this module is being built.</p>
       </div>
     </details>
@@ -569,7 +611,7 @@
   <div class="footer-top">
     <div class="footer-brand">
       <div class="nav-logo" style="font-size:16px;">
-        <div class="nav-logo-icon" style="width:30px;height:30px;font-size:14px;">M</div>
+        <img class="nav-logo-img" src="/modulemind/assets/logo/logo-96.webp" width="30" height="30" alt="">
         ModuleMind
       </div>
       <p>AI-powered SAP learning across modules, for the next generation of consultants. Study smarter. Speak confidently. Get interview-ready.</p>
