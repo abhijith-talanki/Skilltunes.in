@@ -1269,3 +1269,89 @@ footer .nav-logo-img { width: 30px; height: 30px; }
   object-fit: contain;
 }
 @media (max-width: 640px) { .brand-mark { width: 240px; height: 240px; margin-bottom: 14px; border-radius: 0; } }
+
+/* ── Modules: live FICO card + "on the way" list ── */
+.modx { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 32px; }
+.modx ul, .modx ol, .modx dl { list-style: none; margin: 0; padding: 0; }
+.modx h3, .modx h4, .modx p { margin: 0; }
+
+.modx-live {
+  background: linear-gradient(160deg, #7C3AED 0%, #6A3BF0 55%, #5B2FD6 100%);
+  color: #fff; border-radius: 28px; padding: 26px 22px 24px;
+  display: flex; flex-direction: column; gap: 20px;
+  box-shadow: 0 24px 70px rgba(124, 58, 237, 0.35);
+}
+.modx-live-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.modx-pill {
+  display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #1C1631;
+  font-family: var(--font-label); font-size: 13px; font-weight: 600; padding: 6px 12px 6px 10px; border-radius: 999px;
+}
+.modx-dot { width: 8px; height: 8px; border-radius: 50%; background: #0B8F62; }
+.modx-hint { font-family: var(--font-label); font-size: 13px; color: #DDD6FE; }
+.modx-code { font-family: var(--font-display); font-weight: 800; font-size: clamp(76px, 13vw, 120px); line-height: 0.9; letter-spacing: -0.05em; margin: 2px 0 0 -3px; }
+.modx-name { font-family: var(--font-card); font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 8px !important; }
+.modx-desc { font-size: 15.5px; line-height: 1.55; color: #EDE9FE; max-width: 46ch; }
+.modx-sub { font-family: var(--font-label); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #DDD6FE; margin-bottom: 10px !important; }
+.modx-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.modx-steps li { display: flex; align-items: center; gap: 10px; font-family: var(--font-card); font-size: 15px; font-weight: 500; }
+.modx-num { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.18); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none; }
+.modx-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.modx-topics li { font-family: var(--font-label); font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); }
+.modx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.22); }
+.modx-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.modx-stats dd { margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.modx-stats dt { font-size: 12.5px; color: #DDD6FE; }
+.modx-cta {
+  display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px;
+  border-radius: 16px; background: #fff; color: #1C1631; font-weight: 700; font-size: 16px; text-decoration: none;
+  transition: transform .15s ease;
+}
+.modx-cta:hover { transform: translateY(-1px); }
+
+.modx-next-head { display: flex; flex-direction: column; gap: 12px; padding-bottom: 18px; }
+.modx-next-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.modx-next-title { font-family: var(--font-card); font-weight: 600; font-size: 24px; color: #fff; }
+.modx-next-count { font-size: 14px; color: #94A3B8; }
+.modx-progress { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.modx-progress span { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.14); }
+.modx-progress span.is-done { background: #A78BFA; }
+
+.modx-row {
+  display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 14px; align-items: start;
+  padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.12);
+}
+.modx-rcode { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -0.03em; color: var(--c, #A78BFA); }
+.modx-rname { display: block; font-family: var(--font-card); font-size: 16px; font-weight: 600; line-height: 1.3; color: #fff; }
+.modx-rtag { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: #94A3B8; }
+.modx-heads { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px !important; }
+.modx-heads li { font-family: var(--font-label); font-size: 12px; font-weight: 500; color: #CBD5E1; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); }
+.modx-notify {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none;
+  width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.28);
+  color: #fff; text-decoration: none; font-family: var(--font-label); font-size: 14px; font-weight: 600;
+  transition: background .15s ease, border-color .15s ease;
+}
+.modx-notify:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+.modx-notify-label { display: none; }
+.modx-foot { padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 14px; line-height: 1.5; color: #94A3B8; }
+.modx a:focus-visible { outline: 3px solid #A78BFA; outline-offset: 3px; }
+
+@media (min-width: 960px) {
+  .modx { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: start; padding: 0 40px; }
+  .modx-live { padding: 32px; gap: 24px; border-radius: 32px; }
+  .modx-cta { align-self: flex-start; }
+  .modx-row { grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px; }
+  .modx-rcode { font-size: 32px; }
+  .modx-notify { width: auto; min-width: 132px; padding: 0 18px; }
+  .modx-notify svg { display: none; }
+  .modx-notify-label { display: inline; }
+}
+@media (max-width: 640px) {
+  .modx { padding: 0 16px; }
+  .modx-row { grid-template-columns: 1fr auto; row-gap: 10px; }
+  .modx-rcode { grid-column: 1; font-size: 24px; }
+  .modx-notify { grid-column: 2; grid-row: 1; }
+  .modx-rbody { grid-column: 1 / -1; }
+  .modx-stats { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .modx-cta, .modx-notify { transition: none; } .modx-cta:hover { transform: none; } }
